@@ -20,9 +20,12 @@ def voice():
  cues=['WEBVTT','']
  schedule=[(i,start,d) for i,(start,d) in enumerate(zip(starts,durations)) if i!=8]
  if cut:
-  schedule=[(0,0,4),(3,4,3.8),(1,8,5.75),(2,16.3,3),(16,21.5,4.4),(15,31.8,8.15),
-    (4,40.15,3),(5,43.58,4),(6,48.26,5.6),(7,55.25,6.6),(8,69.55,4.35),
-    (10,80,3.5),(11,90.13,7.19),(12,100.3,3),(13,112.28,7.5)]
+  # Anchor the lines to the reveal, three build steps, dive and replay.
+  times=[0,7.15,12.05,19.86,26,32,40,48,55,62,69,75,82.33,90,100.45,112,121.55]
+  schedule=[(i,a,b-a) for i,(a,b) in enumerate(zip(times,times[1:]))]
+  boundaries=[[6,12],[8],[4,9],[6],[7,12],[5,11],[5,10,15],[5,12],[3,11],
+              [4,12],[7],[6],[8,15],[6,10,18],[6,12],[7,14]]
+  if len(lines)!=len(schedule):raise ValueError('Expected 16 narration lines')
  for j,(i,start,d) in enumerate(schedule):
   l=lines[j if cut else i]
   file=folder/'lines'/f'{j}.wav' if cut else folder/f'{i}.wav'
@@ -40,32 +43,37 @@ def voice():
    edges=np.flatnonzero(np.diff(np.r_[False,quiet,False].astype(int))).reshape(-1,2)
    keep=np.ones(len(x),bool)
    for a,b in edges:
-    if b-a>rate*.32:
+    if b-a>rate*.4:
      keep[a+int(rate*.10):b-int(rate*.10)]=False
    x=x[keep]
    src=str(folder/'trim.wav')
    write(src,rate,x)
-   factor=max(1.09,len(x)/rate/(d-.18))
-   shift=1.054 if i in (0,1,2,3,14,15) else 1.035
+   factor=max(1.06,len(x)/rate/(d-.24))
+   shift=1.012
+   print(j,round(factor,2),flush=True)
   filters=f'highpass=f=78,asetrate={round(rate*shift)},aresample={sr},atempo={factor/shift},equalizer=f=3200:t=q:w=1:g=2,loudnorm=I=-16:TP=-2.5:LRA=6'
   v=np.frombuffer(sp.check_output(['ffmpeg','-v','error','-i',src,'-af',filters,'-ar',str(sr),'-ac','1','-f','f32le','-']),dtype='<f4')
   begin=start+.08
   index=round(begin*sr)
   if len(v)/sr>d-.12:raise ValueError(i)
   stem[index:index+len(v)]=v
-  words=l.split()
+  words=l.replace('Tripo2Dragon','Tripo to Dragon').replace('28 bones','twenty eight bones').split()
   cuts=[0]
   while len(words)-cuts[-1]>8:
    k=cuts[-1]
    cuts.append(min(range(k+4,min(k+9,len(words)-1)),key=lambda j:abs(j-k-6)-(3 if words[j-1][-1] in '.,?!' else 0)))
-  if cut:
-   cuts={0:[0,7],5:[0,4,12,19],9:[0,9],10:[0,5],11:[0,2]}.get(j,cuts)
+  if cut and boundaries[j][-1]<len(words):
+   cuts=[0]+boundaries[j]
   cuts.append(len(words))
   for a,b in zip(cuts,cuts[1:]):
    first=begin+len(v)/sr*a/len(words)
    last=begin+len(v)/sr*b/len(words)
-   if cut and b==len(words): last=max(last,first+1.1)
-   caption=' '.join(words[a:b]).replace('Tripo to Dragon','Tripo2Dragon')
+   if cut and b==len(words): last=min(start+d-.02,max(last+.12,first+1.05))
+   caption=' '.join(words[a:b]).replace('Tripo to Dragon','Tripo2Dragon').replace('twenty eight','28').replace('Hold shift','Hold Shift')
+   if cut and len(caption)>37:
+    tokens=caption.split()
+    split=min(range(1,len(tokens)),key=lambda i:abs(len(' '.join(tokens[:i]))-len(caption)/2))
+    caption=' '.join(tokens[:split])+chr(10)+' '.join(tokens[split:])
    cues.extend([stamp(first)+' --> '+stamp(last),caption,''])
  Path(captions).write_text(chr(10).join(cues),encoding='utf8')
  write(folder/'speech.wav',sr,(np.clip(stem,-1,1)*32767).astype('<i2'))
@@ -143,8 +151,14 @@ _,music=read(folder/'beats.wav')
 from scipy.ndimage import maximum_filter1d,uniform_filter1d
 envelope=maximum_filter1d(abs(stem),sr//2)
 duck=uniform_filter1d(np.clip(envelope*8,0,1),sr//4)
-gain=(.47-.26*duck)*np.clip((len(stem)-np.arange(len(stem)))/(sr*.68),0,1)
+gain=((.36-.245*duck) if cut else (.47-.26*duck))*np.clip((len(stem)-np.arange(len(stem)))/(sr*.68),0,1)
 out=music/32768*gain[:,None]+stem[:,None]
 write(folder/'master.wav',sr,(np.clip(out,-.95,.95)*32767).astype('<i2'))
-if '--mix' not in sys.argv:
+if cut and '--mix' not in sys.argv:
+ from captions import social
+ social(captions,folder/'film.ass')
+ sp.run(['ffmpeg','-v','error','-y','-i',str(folder/'silent.mp4'),'-i',str(folder/'master.wav'),
+         '-vf','ass=out/cut/film.ass','-c:v','libx264','-preset','fast','-crf','17','-maxrate','6200k',
+         '-bufsize','12400k','-c:a','aac','-b:a','192k','-movflags','+faststart',str(folder/'film.mp4')],check=True)
+elif '--mix' not in sys.argv:
  sp.run(['ffmpeg','-v','error','-y','-i',str(folder/'silent.mp4'),'-i',str(folder/'master.wav'),'-i',captions,'-c:v','copy','-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata:s:s:0','language=eng','-disposition:s:0','0','-movflags','+faststart',str(folder/('film.mp4' if cut else 'launch.mp4'))],check=True)

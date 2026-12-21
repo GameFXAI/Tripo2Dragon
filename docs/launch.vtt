@@ -1,100 +1,152 @@
 WEBVTT
 
-00:00:00.080 --> 00:00:01.997
-I wanted to fly Vhagar so badly
+00:00:00.080 --> 00:00:02.042
+In this video, I'll show you
 
-00:00:01.997 --> 00:00:03.914
-I built a whole tool for it.
+00:00:02.042 --> 00:00:04.004
+how to turn three reference images
 
-00:00:04.080 --> 00:00:06.287
-Oh, and that little guy on her back?
+00:00:04.004 --> 00:00:06.740
+into a fully rigged
+dragon you can fly.
 
-00:00:06.287 --> 00:00:07.387
-That's me.
+00:00:07.230 --> 00:00:10.077
+I built a tool called Tripo2Dragon
 
-00:00:08.080 --> 00:00:09.823
-It's called Tripo2Dragon.
+00:00:10.077 --> 00:00:11.976
+to automate the entire build.
 
-00:00:09.823 --> 00:00:12.264
-These are my three models from Tripo.
+00:00:12.130 --> 00:00:13.597
+Tripo generates the body,
 
-00:00:12.264 --> 00:00:13.310
-I hit build.
+00:00:13.597 --> 00:00:15.430
+the head, and one wing.
 
-00:00:16.380 --> 00:00:18.490
-And it rigs the whole dragon for me.
+00:00:15.430 --> 00:00:18.116
+The tool takes care of the rest.
 
-00:00:21.580 --> 00:00:23.376
-And now I'm actually flying her.
+00:00:19.940 --> 00:00:22.431
+Here's Vhagar, running in real time.
 
-00:00:23.376 --> 00:00:24.574
-Look at that turn!
+00:00:22.431 --> 00:00:25.872
+Every turn you see here
+is player controlled.
 
-00:00:31.880 --> 00:00:33.004
-You see those teeth?
+00:00:26.080 --> 00:00:28.421
+Step one is getting
+the proportions right.
 
-00:00:33.004 --> 00:00:35.251
-That's why she gets a whole separate head.
+00:00:28.421 --> 00:00:30.093
+I used six different views
 
-00:00:35.251 --> 00:00:37.217
-Even the little ones in the back
+00:00:30.093 --> 00:00:31.551
+of the same dragon.
 
-00:00:37.217 --> 00:00:38.341
-came through in Tripo.
+00:00:32.080 --> 00:00:33.739
+Now look at the teeth.
 
-00:00:40.230 --> 00:00:41.521
-I know what you're thinking.
+00:00:33.739 --> 00:00:35.730
+Generating the head
+separately gives Tripo
 
-00:00:41.521 --> 00:00:42.553
-Where's the other wing?
+00:00:35.730 --> 00:00:37.840
+the entire image to work with.
 
-00:00:43.660 --> 00:00:44.720
-I only need one.
+00:00:40.080 --> 00:00:41.813
+Step two is the wings.
 
-00:00:44.720 --> 00:00:46.575
-It makes the other one for me.
+00:00:41.813 --> 00:00:43.545
+Tripo generates a single wing,
 
-00:00:48.340 --> 00:00:50.509
-Which is great. Until you sit right here,
+00:00:43.545 --> 00:00:45.278
+and the tool mirrors it
 
-00:00:50.509 --> 00:00:52.677
-and all you can see is that line.
+00:00:45.278 --> 00:00:47.823
+and fits both sides to the body.
 
-00:00:55.330 --> 00:00:57.639
-I spent way too long getting rid of that.
+00:00:48.080 --> 00:00:49.650
+Here's where it gets tricky.
 
-00:00:57.639 --> 00:00:59.178
-But now, look at the shoulder.
+00:00:49.650 --> 00:00:51.848
+From the back, you can see exactly
 
-00:01:09.630 --> 00:01:11.011
-Okay. This is the bit
+00:00:51.848 --> 00:00:54.479
+where the wing ends
+and the body starts.
 
-00:01:11.011 --> 00:01:12.115
-I was worried about.
+00:00:55.080 --> 00:00:56.016
+Watch that line.
 
-00:01:20.080 --> 00:01:20.660
-Hang on.
+00:00:56.016 --> 00:00:58.513
+The tool joins the
+meshes at the shoulder
 
-00:01:20.660 --> 00:01:22.690
-You've gotta see that from the side.
+00:00:58.513 --> 00:01:00.818
+and blends the skin across the seam.
 
-00:01:30.210 --> 00:01:31.659
-That's the same flight.
+00:01:02.080 --> 00:01:03.212
+Step three is rigging.
 
-00:01:31.659 --> 00:01:33.471
-It recorded the whole thing,
+00:01:03.212 --> 00:01:05.476
+It builds a skeleton with 28 bones
 
-00:01:33.471 --> 00:01:36.007
-so now I get to play cameraman.
+00:01:05.476 --> 00:01:07.578
+and animates the wings as you fly.
 
-00:01:40.380 --> 00:01:42.315
-I keep coming back to this shot.
+00:01:09.080 --> 00:01:11.216
+So how does it handle a dive?
 
-00:01:52.360 --> 00:01:54.419
-I put Tripo2Dragon on GitHub.
+00:01:11.216 --> 00:01:13.472
+Here's the view from
+behind the dragon.
 
-00:01:54.419 --> 00:01:56.183
-If you could fly one dragon,
+00:01:15.080 --> 00:01:16.964
+Hold Shift to tuck the wings,
 
-00:01:56.183 --> 00:01:57.360
-who would you pick?
+00:01:16.964 --> 00:01:18.026
+then pull up.
+
+00:01:22.410 --> 00:01:24.520
+Now watch that same
+dive from the side.
+
+00:01:24.520 --> 00:01:26.366
+You can see the wings open up
+
+00:01:26.366 --> 00:01:27.540
+as she pulls out.
+
+00:01:30.080 --> 00:01:32.011
+The built-in recorder
+saves the flight
+
+00:01:32.011 --> 00:01:33.298
+sixty times a second.
+
+00:01:33.298 --> 00:01:35.873
+That means I can change
+the camera angle
+
+00:01:35.873 --> 00:01:38.245
+without having to
+fly that turn again.
+
+00:01:40.530 --> 00:01:42.887
+And this is the final result.
+
+00:01:42.887 --> 00:01:45.243
+Three models from Tripo,
+assembled, rigged,
+
+00:01:45.243 --> 00:01:47.327
+and flying in the browser.
+
+00:01:52.080 --> 00:01:54.571
+Tripo2Dragon is available on GitHub.
+
+00:01:54.571 --> 00:01:57.063
+Grab the tool, bring
+your own designs,
+
+00:01:57.063 --> 00:01:58.962
+and build your first dragon.

@@ -255,11 +255,8 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
    else if(s<2.58)take(47.8,1.65,(s-1.38)/1.2,null)
    else take(18,1.6,(s-2.58)/1.42,2.52-.26*(s-2.58),-.18,124,-7)
   }else if(n===1){
-   deck.seek(19.6+s*.38)
-   const v=rig.mountPoint().clone(),d=76-64*ease(s*.39)
-   const off=new T.Vector3(.5,.46,.85).multiplyScalar(d).applyQuaternion(dragon.quaternion)
-   shot(v.toArray(),v.clone().add(off).toArray(),40);frame()
-   if(s>2.25)marker('ME',790,420,s-2.25)
+   take(47.8,4,s/4,null)
+   chip('PLAYER FLIGHT')
   }else if(n===2){
    if(s<1.92){
     take(51,1.9,s/1.92,.58-.13*s,.24,126)
@@ -287,8 +284,8 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
    }
   }else if(n===4){
    const f=s/6
-   if(s<2)take(100,4.4,f,null)
-   else take(100,4.4,f,-.27-.32*f,.42,146,3,46)
+   if(s<2)take(98.4,6,f,null)
+   else take(98.4,6,f,-.27-.32*f,.42,146,3,46)
    const bank=new T.Euler().setFromQuaternion(dragon.quaternion,'YXZ').z
    p.save();p.translate(196,731)
    p.fillStyle='#061315bf';p.beginPath();p.roundRect(-123,-111,246,214,24);p.fill()
@@ -305,10 +302,16 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
   }else if(n===5){
    if(s<2.35){
     for(let i=0;i<6;i++)crop(studies[i],i%3*536,Math.floor(i/3)*453,530,447,1+.055*u,.49,i===3?.28:.5)
-    chip('THE REFERENCES')
-   }else if(s<3.8)workshop(0,u)
-   else if(s<4.9)model(0,.3+.35*(s-3.8))
-   else crop(studies[8],0,0,width,height,2.35+1.28*ease(s-4.9),.145,.5)
+    chip('01   /   SIX REFERENCE VIEWS')
+   }else if(s<4.5){
+    plate(t)
+    chip('THREE PREPARED IMAGES FOR TRIPO')
+    for(let i=0;i<3;i++){
+     const x=54+504*i,drop=34*(1-ease((s-2.35-i*.11)*2.8))
+     panel(refs[i],x,226+drop,482,365)
+     text(['BODY','HEAD','WING'][i],x+241,661+drop,30,pale,'Consolas',2,'center')
+    }
+   }else workshop(0,u)
   }else if(n===6){
    if(s<1.9)model(1,.37+.17*s,1.34)
    else if(s<3.27){plate(t);panel(refs[1],0,55,1600,790);chip('HEAD   /   SOURCE')}

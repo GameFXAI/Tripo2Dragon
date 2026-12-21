@@ -47,17 +47,19 @@ try{
   if(launch&&seconds<107)throw Error('Use a take of at least 107 seconds or adapt the camera edit')
   if(!showcase)duration=seconds
  }
- const turn=cut&&process.env.TURN_ONLY==='1'&&!test
+ const segment=cut&&!test&&process.env.CUT_RANGE
+ const [from,to]=segment?segment.split('-').map(Number):[0,duration]
+ if(segment&&(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<=from||to>duration))throw Error('Use CUT_RANGE=start-end in whole seconds')
  const proofs=cuts.flatMap((t,i)=>[.12,.46,.82].map(x=>t+x*edit[i]))
  const fps=30,total=test?(launch?proofs.length:20):Math.max(1,Math.floor(duration*fps))
  mkdirSync(launch?'out/launch':'out',{recursive:true})
  let done
  if(!test){
-  ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-threads','4','-crf','18','-movflags','+faststart',turn?'out/cut/bank.mp4':cut?'out/cut/silent.mp4':launch?'out/launch/silent.mp4':showcase?(process.argv[4]?'out/part'+start+'.mp4':'out/picture.mp4'):'out/'+view+'.mp4'],{stdio:['pipe','inherit','inherit']})
+  ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-threads','4','-crf','18','-movflags','+faststart',segment?'out/cut/section-'+from+'-'+to+'.mp4':cut?'out/cut/silent.mp4':launch?'out/launch/silent.mp4':showcase?(process.argv[4]?'out/part'+start+'.mp4':'out/picture.mp4'):'out/'+view+'.mp4'],{stdio:['pipe','inherit','inherit']})
   ff.stdin.on('error',e=>console.error(e.message))
   done=once(ff,'exit')
  }
- for(let i=turn?20*fps:start*9*fps;i<(turn?26*fps:Math.min(end*9*fps,total));i++){
+ for(let i=segment?from*fps:start*9*fps;i<(segment?to*fps:Math.min(end*9*fps,total));i++){
   const t=test?(launch?proofs[i]:9*i+4.5):i/fps
   const jpg=Buffer.from(await page.evaluate(([t,v])=>window.studio.render?window.studio.render(t):window.studio.capture(t,v),[t,view]),'base64')
   if(test)writeFileSync((cut?'out/cut/proof-':launch?'out/launch/proof-':'out/proof-')+i+'.jpg',jpg)
