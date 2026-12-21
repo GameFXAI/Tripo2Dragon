@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffbf69;--muted:#a3b2b1;--line:#ffffff27}
+body{margin:0;color:#fffbef;background:radial-gradient(ellipse at 63% 0%,#263334,#0a1215 68%);min-height:100vh;font:16px "Segoe UI",sans-serif}
+header,main{width:min(88%,1360px);margin:auto}
+header,.intro,.action,footer,nav,.brand{display:flex;align-items:center;justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--line);gap:30px}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--gold)}
+.brand{font-size:26px;font-weight:700;letter-spacing:-1px}
+svg{margin-right:12px}
+.brand b,svg,small,#download{color:var(--gold)}
+header span{margin-right:auto;border-left:1px solid var(--line);padding-left:30px;color:var(--muted)}
+small,header span,.card em{font:600 14px Consolas,monospace;letter-spacing:2px}
+.intro{margin:clamp(24px,5vh,72px) 0 28px;align-items:end}
+h1,h2,p{margin:0}
+h1{font:clamp(44px,5vw,82px)/1.07 Georgia;letter-spacing:-.05em;margin-top:8px}
+nav{padding:5px;border:1px solid var(--line);border-radius:40px;background:#0c141733}
+button,#auth,#flight{cursor:pointer;border:none;color:inherit;font:600 17px "Segoe UI",sans-serif;padding:12px 24px;border-radius:32px;background:transparent}
+button[aria-pressed=false]{color:var(--muted)}
+button[aria-pressed=true]{background:#ffffff17}
+button:disabled{opacity:.55;cursor:default}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#162125}
+.card .art{position:relative;height:clamp(170px,26vh,325px);background:#dedfdc;display:grid;place-items:center}
+.card img{object-fit:contain;position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;padding:6%}
+.card strong{display:flex;justify-content:space-between;align-items:center;padding:17px 22px;font-size:23px;font-weight:600}
+.card em{color:#a7dbc8;letter-spacing:1px;font-size:13px}
+.card .number{position:absolute;left:15px;top:15px;font:14px Consolas;color:#263539}
+.card input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.card:focus-within{outline:2px solid var(--gold)}
+.art span{color:#172321;font-weight:600}
+.action{margin:34px 0 16px;gap:14px}
+h2{font-size:clamp(22px,2.1vw,36px);font-weight:550;letter-spacing:-.02em;margin-top:5px}
+p,footer{font-size:16px;color:var(--muted);margin:7px 0}
+#flight,#go,#auth{background:var(--gold);color:#171614;padding:20px 34px;font-size:21px;border-radius:42px;white-space:nowrap;transition:transform .15s,background .15s}
+#go b{margin-left:20px}
+#flight:hover,#go:enabled:hover,#auth:hover{transform:translateY(-3px);background:#ffd293}
+#track{display:flex;gap:16px;margin:27px 0}
+#track div{flex:1;padding-top:12px;border-top:3px solid var(--line);color:#8e9b9d;transition:.3s}
+#track .done{border-color:#9bd8c2;color:#b9eedb}
+#track .active{color:var(--gold);border-color:currentColor;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.55}}
+[hidden]{display:none!important}
+@media(max-width:850px){.intro,.action,footer{align-items:flex-start;flex-direction:column;gap:18px}.cards{grid-template-columns:1fr}#track{flex-wrap:wrap}#track div{flex-basis:28%}header span{display:none}header{gap:10px;font-size:14px}.brand{font-size:20px}button{padding:9px 16px}main{padding-bottom:26px}}

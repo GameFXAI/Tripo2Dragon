@@ -1,5 +1,7 @@
 # Workshop · one body, one head, one wing
 
+For the automatic build, run `npm run studio` and open the printed link. Choose **New images** for the three sheets below or **Project files** for saved models. **Build Dragon** runs the assembly and rigging steps in this walkthrough.
+
 ## 00:09 · Make the reference sheets
 
 Gather material you can use. Select a broadside with an unobstructed spine, a close profile of the open jaw, and a view perpendicular to the spread membrane. In our study, a distant flight silhouette set the proportions, a grounded view explained the chest folds, and the head study set the eye and tooth spacing. Use a single neutral background. Exclude riders, shadows cast on the ground, labels, perspective grids and scenery.

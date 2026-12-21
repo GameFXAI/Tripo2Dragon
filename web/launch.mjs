@@ -222,5 +222,152 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
    rule(...x,...y,accent,3);dot(...x,5);dot(...x,2,ink)
   })
  }
- return {render,open:buf=>deck.open(buf)}
+ function cut(t){
+  const n=starts.findLastIndex(x=>x<=t),s=t-starts[n],u=s/timing[n]
+  deck.end();dragon.quaternion.identity();light(0);camera.clearViewOffset()
+  parts.visible=false;asset.visible=true
+  p.fillStyle=ink;p.fillRect(0,0,width,height)
+  const ui=(i,z=1,x=.5,y=.5)=>crop(studies[69+i],0,0,width,height,z,x,y)
+  function chip(str,x=76,y=80){
+   p.save();p.font='bold 22px Segoe UI';p.letterSpacing='2px'
+   p.fillStyle='#0a1719de';p.beginPath();p.roundRect(x,y,p.measureText(str).width+61,53,28);p.fill()
+   dot(x+22,y+27,5,accent);p.fillStyle=pale;p.textAlign='left';p.fillText(str,x+38,y+34);p.restore()
+  }
+  function click(x,y,d){
+   if(d<0||d>.4)return
+   p.save();p.globalAlpha=1-ease(d/.4);p.beginPath();p.arc(x,y,8+d*162,0,Math.PI*2);p.strokeStyle='#fff';p.lineWidth=7;p.stroke();p.restore()
+  }
+  function pointer(x,y){
+   p.save();p.translate(x,y);p.rotate(-.29);p.fillStyle='white';p.strokeStyle='#171c20';p.lineWidth=3
+   const cursor=new Path2D('M0 0 L0 38 L10 29 L16 44 L23 41 L17 26 L30 26 Z')
+   p.fill(cursor);p.stroke(cursor);p.restore()
+  }
+  function marker(label,x,y,t){
+   const f=ease(t*4)
+   p.save();p.globalAlpha=f
+   const dx=x>800?-1:1
+   rule(x,y,x+dx*120*f,y-98*f,'#fff6df',2);dot(x,y,7,accent)
+   if(f>.9)chip(label,x+dx*120-(dx<0?166:6),y-149)
+   p.restore()
+  }
+  if(n===0){
+   if(s<1.38)take(45.12,1.52,s/1.38,1.27+.16*s,.19,141)
+   else if(s<2.58)take(47.8,1.65,(s-1.38)/1.2,null)
+   else take(18,1.6,(s-2.58)/1.42,2.52-.26*(s-2.58),-.18,124,-7)
+  }else if(n===1){
+   deck.seek(19.6+s*.38)
+   const v=rig.mountPoint().clone(),d=76-64*ease(s*.39)
+   const off=new T.Vector3(.5,.46,.85).multiplyScalar(d).applyQuaternion(dragon.quaternion)
+   shot(v.toArray(),v.clone().add(off).toArray(),40);frame()
+   if(s>2.25)marker('ME',790,420,s-2.25)
+  }else if(n===2){
+   if(s<1.92){
+    take(51,1.9,s/1.92,.58-.13*s,.24,126)
+    wash(0,450,0,900,'#08101400','#081014bb')
+    title('TRIPO2DRAGON',s,777,133,accent)
+   }else if(s<4.2){
+    const i=Math.floor((s-1.92)/.76)
+    model(Math.min(2,i),((s-1.92)%.76)/.76)
+    chip(['BODY','HEAD','WING'][Math.min(i,2)]+'    /    TRIPO')
+   }else{
+    ui(0)
+    const f=ease((s-4.32)/1.05)
+    pointer(655+701*f,330+330*f)
+    click(1356,660,s-5.62)
+   }
+  }else if(n===3){
+   if(s<2.62){
+    ui(1+Math.min(5,Math.floor(s/.436)),1.08,.5,.75)
+    chip(window.buildSeconds+' SEC   /   SAVED TRIPO MODELS    ·    TIME-LAPSE',72,32)
+   }else if(s<4.42){
+    deck.seek(4.2+(s-2.62)*.56);dragon.quaternion.identity();orbitRig(u)
+    plate(t);world.overrideMaterial=s<3.32?wire:null;frame(true);world.overrideMaterial=null;bones((s-2.62)*.74)
+   }else{
+    ui(7);pointer(1172+170*ease(s-4.42),611+49*ease(s-4.42));click(1342,660,s-5.72)
+   }
+  }else if(n===4){
+   const f=s/6
+   if(s<2)take(100,4.4,f,null)
+   else take(100,4.4,f,-.27-.32*f,.42,146,3,46)
+   const bank=new T.Euler().setFromQuaternion(dragon.quaternion,'YXZ').z
+   p.save();p.translate(196,731)
+   p.fillStyle='#061315bf';p.beginPath();p.roundRect(-123,-111,246,214,24);p.fill()
+   for(let j=-4;j<=4;j++){
+    const angle=j*Math.PI/12
+    rule(Math.sin(angle)*84,20-Math.cos(angle)*84,Math.sin(angle)*96,20-Math.cos(angle)*96,pale,2)
+   }
+   p.save();p.translate(0,20);p.rotate(-bank)
+   rule(-94,0,-12,0,accent,5);rule(12,0,94,0,accent,5);dot(0,0,7,accent)
+   p.restore()
+   text('BANK  '+Math.round(Math.abs(bank)*180/Math.PI)+'°',0,83,27,pale,'Consolas',2,'center')
+   p.restore()
+   chip('PLAYER FLIGHT')
+  }else if(n===5){
+   if(s<2.35){
+    for(let i=0;i<6;i++)crop(studies[i],i%3*536,Math.floor(i/3)*453,530,447,1+.055*u,.49,i===3?.28:.5)
+    chip('THE REFERENCES')
+   }else if(s<3.8)workshop(0,u)
+   else if(s<4.9)model(0,.3+.35*(s-3.8))
+   else crop(studies[8],0,0,width,height,2.35+1.28*ease(s-4.9),.145,.5)
+  }else if(n===6){
+   if(s<1.9)model(1,.37+.17*s,1.34)
+   else if(s<3.27){plate(t);panel(refs[1],0,55,1600,790);chip('HEAD   /   SOURCE')}
+   else if(s<4.95)workshop(1,u)
+   else {model(1,.94-.23*(s-4.95),1.1);chip('TRIPO   /   3D RESULT')}
+  }else if(n===7){
+   if(s<1.93)workshop(2,u)
+   else if(s<3.75)model(2,(s-1.93)/1.82)
+   else if(s<6.7){assemble((s-3.75)/2.95,true);chip('AUTO MIRROR')}
+   else take(17,1.3,(s-6.7)/1.3,.03,1.22,149)
+  }else if(n===8){
+   if(s<2.4)take(52,2.4,s/2.4,.31+.19*s,.46,137)
+   else{
+    crop(studies[68],0,0,1600,900,1.15+.52*ease((s-2.4)/2.8),.381,.54)
+    chip('FIRST BUILD')
+    if(s>4.5)marker('THE SEAM',773,438,s-4.5)
+   }
+  }else if(n===9){
+   if(s<1.9){assemble(s/1.9);chip('SOCKET FIT')}
+   else if(s<4.28){
+    crop(studies[68],0,0,1600,900,1.12)
+    const w=1600*ease((s-2.2)/1.58)
+    p.save();p.beginPath();p.rect(0,0,w,900);p.clip();shoulder(1);p.restore()
+    rule(w,0,w,900,accent,5);chip(w<800?'BEFORE':'AFTER')
+   }else {shoulder(1+(s-4.28)*.78);chip('AFTER')}
+  }else if(n===10){
+   deck.seek(5.96+s*.28);dragon.quaternion.identity();orbitRig(u);frame()
+   if(s<4.7)bones(s)
+   chip(s<4.7?'28 BONES    /    SLOW MOTION':'SLOW MOTION')
+  }else if(n===11){
+   if(s<3.4)take(41.55,2.8,s/3.4,-.78+.14*s,.14,152)
+   else{take(44.35,6,(s-3.4)/7.6,null);chip('PILOT   /   +'+((s-3.4)*6/7.6).toFixed(2)+' s')}
+  }else if(n===12){
+   if(s<1.4)take(50.35,1.4,s/1.4,.26,.38,134)
+   else if(s<2.4){take(50.35,-6,s-1.4,null);chip('REWIND')}
+   else{take(44.35,6,(s-2.4)/7.6,1.11+.027*s,.21,162,1,44);chip('PROFILE   /   +'+((s-2.4)*6/7.6).toFixed(2)+' s')}
+  }else if(n===13){
+   const f=s/10
+   if(s<2.5)take(98.4,6,f,null)
+   else if(s<5.2)take(98.4,6,f,-.36,.74,148)
+   else if(s<7.38)take(98.4,6,f,2.78,-.16,132)
+   else take(98.4,6,f,-1.06,.22,144)
+   chip((s<2.5?'PILOT':s<5.2?'OVERHEAD':s<7.38?'FRONT':'CHASE')+'    /    60 Hz')
+  }else if(n===14){
+   if(s<3.8)take(17.2,3.8,s/3.8,2.48-.21*s,-.2,128,-6)
+   else if(s<8.1)take(37.8,4,(s-3.8)/4.3,-1.15+.08*(s-3.8),.18,169,4)
+   else take(41.8,3.55,(s-8.1)/3.9,.45-.1*(s-8.1),.29,153+7*(s-8.1),4)
+  }else{
+   if(s<2.7){ui(7)}
+   else{
+    take(16.85,5.63,(s-2.7)/7.3,.73-.09*(s-2.7),.26,144+4*(s-2.7))
+    wash(0,427,0,900,'#10131800','#0a0e14f5')
+    title(s<5.2?'TRIPO2DRAGON':'WHICH DRAGON NEXT?',s-2.7,695,96,accent)
+    text('github.com/GameFXAI/Tripo2Dragon',800,809,54,pale,'Arial Black',0,'center')
+   }
+  }
+  if(t>121.48){p.fillStyle='rgba(0,0,0,'+ease((t-121.48)/.52)+')';p.fillRect(0,0,width,height)}
+  return image()
+ }
+
+ return {render:window.cut?cut:render,open:buf=>deck.open(buf)}
 }

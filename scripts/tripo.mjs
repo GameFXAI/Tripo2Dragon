@@ -16,7 +16,7 @@ async function rpc(method,params,notify=false){
  if(!d||d.error)throw Error('MCP request rejected')
  return d.result
 }
-export async function connect(){
+export async function connect(onLink){
  const server=createServer()
  await new Promise(r=>server.listen(0,'127.0.0.1',r))
  try{
@@ -39,11 +39,12 @@ url=auth+'auth?'+new URLSearchParams({response_type:'code',client_id,redirect_ur
     const r=await fetch(auth+'token',{method:'POST',body:new URLSearchParams({client_id,grant_type:'authorization_code',code:a.searchParams.get('code'),code_verifier:verifier,redirect_uri,resource})})
     token=(await r.json()).access_token
     if(!token)throw Error('Authentication failed')
-    res.end('Connected to Tripo2Dragon. Return to your terminal.')
+    res.end('Connected to Tripo2Dragon. Return to the build.')
     resolve()
    }catch(e){res.end('Sign-in failed');reject(e)}finally{clearTimeout(timer)}
   })
-  console.log('Connect Tripo in your browser',base+'/connect')
+  if(onLink)onLink(base+'/connect')
+  else console.log('Connect Tripo in your browser',base+'/connect')
  })
  }finally{server.close()}
  await rpc('initialize',{protocolVersion:'2025-03-26',capabilities:{},clientInfo:{name:'Tripo2Dragon',version:'0.1'}})

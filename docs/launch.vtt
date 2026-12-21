@@ -1,166 +1,100 @@
 WEBVTT
 
-00:00:00.080 --> 00:00:01.588
-I made a tool that lets
+00:00:00.080 --> 00:00:01.997
+I wanted to fly Vhagar so badly
 
-00:00:01.588 --> 00:00:03.097
-you build your own dragon and
+00:00:01.997 --> 00:00:03.914
+I built a whole tool for it.
 
-00:00:03.097 --> 00:00:04.856
-actually fly it. So I made Vhagar!
+00:00:04.080 --> 00:00:06.287
+Oh, and that little guy on her back?
 
-00:00:05.080 --> 00:00:06.755
-It's called Tripo to Dragon.
-
-00:00:06.755 --> 00:00:09.101
-And from this angle, she looks incredible.
-
-00:00:09.101 --> 00:00:10.776
-Now look at her shoulder.
-
-00:00:11.080 --> 00:00:12.882
-Yeah. You can literally see where
-
-00:00:12.882 --> 00:00:14.385
-I stuck the wing on.
-
-00:00:14.385 --> 00:00:16.187
-And that's the exact spot you
-
-00:00:16.187 --> 00:00:17.689
-stare at while you're flying.
-
-00:00:18.080 --> 00:00:19.344
-So here's the challenge.
-
-00:00:19.344 --> 00:00:21.241
-Can I make three separate models
-
-00:00:21.241 --> 00:00:22.505
-move like one animal,
-
-00:00:22.505 --> 00:00:24.402
-even when I dive straight down?
-
-00:00:25.080 --> 00:00:26.873
-First, I needed a body.
-
-00:00:26.873 --> 00:00:28.666
-I took these six references,
-
-00:00:28.666 --> 00:00:30.817
-pulled out the shapes I wanted,
-
-00:00:30.817 --> 00:00:32.610
-and gave Tripo this image.
-
-00:00:33.080 --> 00:00:35.264
-Three attempts. This one's got the
-
-00:00:35.264 --> 00:00:37.447
-chest I wanted. But zoom in.
-
-00:00:37.447 --> 00:00:39.631
-Where did all the teeth go?
-
-00:00:40.080 --> 00:00:42.502
-So I gave the head its own image.
-
-00:00:42.502 --> 00:00:44.015
-Look at what came back!
-
-00:00:44.015 --> 00:00:45.832
-You can see the individual teeth
-
-00:00:45.832 --> 00:00:46.740
-under the lip.
-
-00:00:47.080 --> 00:00:48.754
-Then I generated one wing.
-
-00:00:48.754 --> 00:00:50.763
-Just one. My tool flips it,
-
-00:00:50.763 --> 00:00:52.102
-so both sides match,
-
-00:00:52.102 --> 00:00:53.776
-right down to the holes.
-
-00:00:56.080 --> 00:00:57.906
-Okay, back to that shoulder.
-
-00:00:57.906 --> 00:01:00.462
-I pushed the roots into the ribs,
-
-00:01:00.462 --> 00:01:02.653
-blended the scales, and gave her
-
-00:01:02.653 --> 00:01:03.748
-twenty eight bones.
-
-00:01:04.080 --> 00:01:05.810
-Watch this in slow motion.
-
-00:01:05.810 --> 00:01:08.231
-The shoulder goes first. The wrist follows.
-
-00:01:08.231 --> 00:01:10.306
-And the tips are still coming
-
-00:01:10.306 --> 00:01:12.728
-down when the shoulder starts going up.
-
-00:01:13.080 --> 00:01:15.070
-Now for the fun part.
-
-00:01:15.070 --> 00:01:16.661
-I'm going straight down.
-
-00:01:16.661 --> 00:01:19.049
-Let's see if she holds together
-
-00:01:19.049 --> 00:01:20.641
-when I pull up.
-
-00:01:23.080 --> 00:01:24.860
-Wait. Did you catch that?
-
-00:01:24.860 --> 00:01:27.709
-Let me move the camera outside the turn.
-
-00:01:27.709 --> 00:01:29.489
-That's the exact same dive.
-
-00:01:32.080 --> 00:01:34.509
-I built a recorder into the game.
-
-00:01:34.509 --> 00:01:36.244
-It saves the whole flight,
-
-00:01:36.244 --> 00:01:37.632
-sixty times a second.
-
-00:01:37.632 --> 00:01:39.714
-I can put the camera anywhere.
-
-00:01:40.080 --> 00:01:42.337
-And this is my favorite shot.
-
-00:01:42.337 --> 00:01:45.347
-See that tiny red speck on her back?
-
-00:01:45.347 --> 00:01:46.099
+00:00:06.287 --> 00:00:07.387
 That's me.
 
-00:01:54.080 --> 00:01:56.154
-I put the tool on GitHub.
+00:00:08.080 --> 00:00:09.823
+It's called Tripo2Dragon.
 
-00:01:56.154 --> 00:01:58.227
-Start with one wing in Tripo.
+00:00:09.823 --> 00:00:12.264
+These are my three models from Tripo.
 
-00:01:58.227 --> 00:02:00.301
-And tell me, which dragon should
+00:00:12.264 --> 00:00:13.310
+I hit build.
 
-00:02:00.301 --> 00:02:01.338
-I fly next?
+00:00:16.380 --> 00:00:18.490
+And it rigs the whole dragon for me.
+
+00:00:21.580 --> 00:00:23.376
+And now I'm actually flying her.
+
+00:00:23.376 --> 00:00:24.574
+Look at that turn!
+
+00:00:31.880 --> 00:00:33.004
+You see those teeth?
+
+00:00:33.004 --> 00:00:35.251
+That's why she gets a whole separate head.
+
+00:00:35.251 --> 00:00:37.217
+Even the little ones in the back
+
+00:00:37.217 --> 00:00:38.341
+came through in Tripo.
+
+00:00:40.230 --> 00:00:41.521
+I know what you're thinking.
+
+00:00:41.521 --> 00:00:42.553
+Where's the other wing?
+
+00:00:43.660 --> 00:00:44.720
+I only need one.
+
+00:00:44.720 --> 00:00:46.575
+It makes the other one for me.
+
+00:00:48.340 --> 00:00:50.509
+Which is great. Until you sit right here,
+
+00:00:50.509 --> 00:00:52.677
+and all you can see is that line.
+
+00:00:55.330 --> 00:00:57.639
+I spent way too long getting rid of that.
+
+00:00:57.639 --> 00:00:59.178
+But now, look at the shoulder.
+
+00:01:09.630 --> 00:01:11.011
+Okay. This is the bit
+
+00:01:11.011 --> 00:01:12.115
+I was worried about.
+
+00:01:20.080 --> 00:01:20.660
+Hang on.
+
+00:01:20.660 --> 00:01:22.690
+You've gotta see that from the side.
+
+00:01:30.210 --> 00:01:31.659
+That's the same flight.
+
+00:01:31.659 --> 00:01:33.471
+It recorded the whole thing,
+
+00:01:33.471 --> 00:01:36.007
+so now I get to play cameraman.
+
+00:01:40.380 --> 00:01:42.315
+I keep coming back to this shot.
+
+00:01:52.360 --> 00:01:54.419
+I put Tripo2Dragon on GitHub.
+
+00:01:54.419 --> 00:01:56.183
+If you could fly one dragon,
+
+00:01:56.183 --> 00:01:57.360
+who would you pick?

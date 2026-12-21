@@ -4,27 +4,26 @@ import {setTimeout as wait} from 'node:timers/promises'
 import {createInterface as readline} from 'node:readline/promises'
 import {connect,tool} from './tripo.mjs'
 const sizes={body:550000,head:400000,wing:190000}
-const [part,...flags]=process.argv.slice(2)
+import {pathToFileURL} from 'node:url'
+const settings=part=>({family:'hd',model_version:process.env.TRIPO_MODEL||'v3.5-20261108',texture:true,texture_quality:'detailed',geometry_quality:'detailed',pbr:true,face_limit:sizes[part]})
+export function cacheKey(part,bytes){
+ return 't2d-'+part+'-'+createHash('sha256').update(bytes).update(JSON.stringify(settings(part))).digest('hex').slice(0,28)
+}
+export function prepare(part,dry=false,folder='out'){
 if(!Object.hasOwn(sizes,part))throw Error('Choose body, head or wing')
 const target='input/'+part+'.glb',source='input/'+part+'.png'
-const args={family:'hd',model_version:process.env.TRIPO_MODEL||'v3.5-20261108',texture:true,texture_quality:'detailed',geometry_quality:'detailed',pbr:true,face_limit:sizes[part]}
+const args=settings(part)
 console.log(source,'→',target,args)
-if(flags.includes('--dry-run'))process.exit(0)
+if(dry)return
 if(fs.existsSync(target))throw Error('Archive the existing GLB first')
 const bytes=fs.readFileSync(source)
 if(bytes.readUInt32BE(0)!==0x89504e47)throw Error('Expected PNG')
-const key='t2d-'+part+'-'+createHash('sha256').update(bytes).update(JSON.stringify(args)).digest('hex').slice(0,28)
-fs.mkdirSync('out',{recursive:true})
-const file='out/'+key+'.json'
+const key=cacheKey(part,bytes)
+fs.mkdirSync(folder,{recursive:true})
+const file=folder+'/'+key+'.json'
 const job=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):{}
 const save=()=>fs.writeFileSync(file,JSON.stringify(job))
-if(!flags.includes('--submit')){
- const io=readline({input:process.stdin,output:process.stdout})
- const accept=await io.question('Send this PNG to Tripo and spend credits on generation/export? Type yes to proceed. ')
- io.close()
- if(accept.trim()!=='yes')process.exit(0)
-}
-await connect()
+return async function submit(){
 async function poll(task_id){
  for(let attempt=0;attempt<120;attempt++){
   const {task}=await tool('get_model_task_progress',{task_id})
@@ -55,6 +54,27 @@ const r=await fetch(url,{signal:AbortSignal.timeout(300000)})
 if(!r.ok)throw Error('Download failed '+r.status)
 const model=Buffer.from(await r.arrayBuffer())
 if(model.toString('ascii',0,4)!=='glTF')throw Error('Expected a binary glTF')
+if(folder!=='out'){
+ const tmp=folder+'/'+key+'.'+process.pid+'.tmp'
+ fs.writeFileSync(tmp,model)
+ fs.renameSync(tmp,folder+'/'+key+'.glb')
+}
 fs.writeFileSync(target,model,{flag:'wx'})
 console.log('Saved',target)
 
+
+}
+}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+ const [part,...flags]=process.argv.slice(2)
+ const submit=prepare(part,flags.includes('--dry-run'))
+ if(!submit)process.exit(0)
+if(!flags.includes('--submit')){
+ const io=readline({input:process.stdin,output:process.stdout})
+ const accept=await io.question('Send this PNG to Tripo and spend credits on generation/export? Type yes to proceed. ')
+ io.close()
+ if(accept.trim()!=='yes')process.exit(0)
+}
+await connect()
+await submit()
+}

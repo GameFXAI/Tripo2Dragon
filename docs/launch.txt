@@ -1,16 +1,15 @@
-I made a tool that lets you build your own dragon and actually fly it. So I made Vhagar!
-It's called Tripo to Dragon. And from this angle, she looks incredible. Now look at her shoulder.
-Yeah. You can literally see where I stuck the wing on. And that's the exact spot you stare at while you're flying.
-So here's the challenge. Can I make three separate models move like one animal, even when I dive straight down?
-First, I needed a body. I took these six references, pulled out the shapes I wanted, and gave Tripo this image.
-Three attempts. This one's got the chest I wanted. But zoom in. Where did all the teeth go?
-So I gave the head its own image. Look at what came back! You can see the individual teeth under the lip.
-Then I generated one wing. Just one. My tool flips it, so both sides match, right down to the holes.
-[Music]
-Okay, back to that shoulder. I pushed the roots into the ribs, blended the scales, and gave her twenty eight bones.
-Watch this in slow motion. The shoulder goes first. The wrist follows. And the tips are still coming down when the shoulder starts going up.
-Now for the fun part. I'm going straight down. Let's see if she holds together when I pull up.
-Wait. Did you catch that? Let me move the camera outside the turn. That's the exact same dive.
-I built a recorder into the game. It saves the whole flight, sixty times a second. I can put the camera anywhere.
-And this is my favorite shot. See that tiny red speck on her back? That's me.
-I put the tool on GitHub. Start with one wing in Tripo. And tell me, which dragon should I fly next?
+I wanted to fly Vhagar so badly I built a whole tool for it.
+Oh, and that little guy on her back? That's me.
+It's called Tripo to Dragon. These are my three models from Tripo. I hit build.
+And it rigs the whole dragon for me.
+And now I'm actually flying her. Look at that turn!
+You see those teeth? That's why she gets a whole separate head. Even the little ones in the back came through in Tripo.
+I know what you're thinking. Where's the other wing?
+I only need one. It makes the other one for me.
+Which is great. Until you sit right here, and all you can see is that line.
+I spent way too long getting rid of that. But now, look at the shoulder.
+Okay. This is the bit I was worried about.
+Hang on. You've gotta see that from the side.
+That's the same flight. It recorded the whole thing, so now I get to play cameraman.
+I keep coming back to this shot.
+I put Tripo to Dragon on GitHub. If you could fly one dragon, who would you pick?

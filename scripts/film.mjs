@@ -3,10 +3,10 @@ import {serve} from './serve.mjs'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {existsSync,readFileSync,mkdirSync,writeFileSync} from 'node:fs'
-const launch=process.argv.includes('--launch')
-const edit=[5,6,7,7,8,7,7,7,2,8,9,10,9,8,14,8]
+const cut=process.argv.includes('--cut'),launch=cut||process.argv.includes('--launch')
+const edit=cut?[4,4,6,6,6,6,8,8,7,7,7,11,10,10,12,10]:[5,6,7,7,8,7,7,7,2,8,9,10,9,8,14,8]
 const cuts=edit.map((_,i)=>edit.slice(0,i).reduce((a,b)=>a+b,0))
-const [take,view='recorded']=process.argv.slice(2).filter(a=>a!=='--launch'),test=take==='--proof',showcase=launch||test||take==='--showcase'
+const [take,view='recorded']=process.argv.slice(2).filter(a=>a!=='--launch'&&a!=='--cut'),test=take==='--proof',showcase=launch||test||take==='--showcase'
 if(!take||!['profile','wide','recorded'].includes(view))throw Error('Use npm run film -- path.t2d [recorded|profile|wide] or --showcase')
 if(launch&&(!showcase||!process.env.FLIGHT))throw Error('Use --showcase --launch or --proof --launch with FLIGHT set to a matching take')
 const data=showcase?(process.env.FLIGHT?readFileSync(process.env.FLIGHT):null):readFileSync(take)
@@ -19,13 +19,19 @@ try{
  page.on('pageerror',console.error)
  page.on('console',m=>{if(m.type()==='error')console.error(m.text().slice(0,320))})
  if(showcase){
-  if(launch)await page.addInitScript(e=>window.edit=e,edit)
+  if(launch)await page.addInitScript(([e,c])=>{window.edit=e;window.cut=c},[edit,cut])
   const files=Array.from({length:69},(_,i)=>'input/studies/'+i+(i<6||i===68?'.png':'.jpg'))
-  if(launch)for(const i of [0,1,2,3,4,5,6,7,8,10,11,12,51,59,67,68]){
+  if(cut){
+   const history=JSON.parse(readFileSync('out/cut/history.json','utf8'))
+   const seconds=Math.round((history.at(-1).at-history[0].at)/1000)
+   await page.addInitScript(s=>window.buildSeconds=s,seconds)
+  }
+  if(cut)for(let i=0;i<8;i++)files.push("out/cut/ui"+i+".jpg")
+  if(launch)for(const i of [0,1,2,3,4,5,6,7,8,10,11,12,51,59,67,68,...(cut?[69,70,71,72,73,74,75,76]:[])]){
    if(!existsSync(files[i]))throw Error('Missing '+files[i])
   }
-  await page.addInitScript(list=>window.studies=list,files.map((f,i)=>(i<=12||[51,59,67,68].includes(i))&&existsSync(f)?'/'+f:null))
-  await page.route('**/input/studies/*',r=>{
+  await page.addInitScript(list=>window.studies=list,files.map((f,i)=>(i>=69||i<=12||[51,59,67,68].includes(i))&&existsSync(f)?'/'+f:null))
+  await page.route(/\/(?:input\/studies|out\/cut)\//,r=>{
    const path=new URL(r.request().url()).pathname.slice(1)
    return files.includes(path)?r.fulfill({path}):r.abort()
   })
@@ -41,19 +47,20 @@ try{
   if(launch&&seconds<107)throw Error('Use a take of at least 107 seconds or adapt the camera edit')
   if(!showcase)duration=seconds
  }
+ const turn=cut&&process.env.TURN_ONLY==='1'&&!test
  const proofs=cuts.flatMap((t,i)=>[.12,.46,.82].map(x=>t+x*edit[i]))
  const fps=30,total=test?(launch?proofs.length:20):Math.max(1,Math.floor(duration*fps))
  mkdirSync(launch?'out/launch':'out',{recursive:true})
  let done
  if(!test){
-  ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-threads','4','-crf','18','-movflags','+faststart',launch?'out/launch/silent.mp4':showcase?(process.argv[4]?'out/part'+start+'.mp4':'out/picture.mp4'):'out/'+view+'.mp4'],{stdio:['pipe','inherit','inherit']})
+  ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-','-pix_fmt','yuv420p','-c:v','libx264','-preset','veryfast','-threads','4','-crf','18','-movflags','+faststart',turn?'out/cut/bank.mp4':cut?'out/cut/silent.mp4':launch?'out/launch/silent.mp4':showcase?(process.argv[4]?'out/part'+start+'.mp4':'out/picture.mp4'):'out/'+view+'.mp4'],{stdio:['pipe','inherit','inherit']})
   ff.stdin.on('error',e=>console.error(e.message))
   done=once(ff,'exit')
  }
- for(let i=start*9*fps;i<Math.min(end*9*fps,total);i++){
+ for(let i=turn?20*fps:start*9*fps;i<(turn?26*fps:Math.min(end*9*fps,total));i++){
   const t=test?(launch?proofs[i]:9*i+4.5):i/fps
   const jpg=Buffer.from(await page.evaluate(([t,v])=>window.studio.render?window.studio.render(t):window.studio.capture(t,v),[t,view]),'base64')
-  if(test)writeFileSync((launch?'out/launch/proof-':'out/proof-')+i+'.jpg',jpg)
+  if(test)writeFileSync((cut?'out/cut/proof-':launch?'out/launch/proof-':'out/proof-')+i+'.jpg',jpg)
   else if(!ff.stdin.write(jpg))await once(ff.stdin,'drain')
   if(i%144===0)console.log(i,total)
  }

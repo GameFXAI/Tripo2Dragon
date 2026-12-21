@@ -4,13 +4,26 @@
 
 **[Watch the flight · 2:02](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4)** · [Transcript](docs/launch.txt) · [Captions](docs/launch.vtt) · [Try Tripo Studio](https://studio.tripo3d.ai/workspace/generate)
 
-Build a dragon from three Tripo models and fly it through the clouds. We tried it with Vhagar. The first time she opened her wings, you could see exactly where we had stuck them on.
+I wanted to fly Vhagar. The first time I got on her back, I could see straight through her shoulder.
 
-See the fix at **0:56**. At **1:13**, we put it through a dive and replay the pull-up from outside the turn.
+**[Tripo](https://studio.tripo3d.ai/workspace/generate) makes three models. Tripo2Dragon turns them into a dragon you can fly.** Watch the missing wing appear at 0:44, see what happened to that shoulder at 0:55, then ride along for the dive at 1:09.
 
-## Make your own
+## Build your dragon
 
-Tripo generates the body, head and one wing. Tripo2Dragon mirrors the wing, joins the sockets, blends the skin and builds a flight rig. Take the controls, save a flight and shoot it again from another angle.
+With Node 22+, Python 3.11 and Chrome with WebGL 2 installed, run this from the repository root. The first start installs dependencies locally.
+
+```sh
+npm run studio
+```
+
+Open [Build a dragon](http://127.0.0.1:8186/web/build.html) and choose where to start.
+
+- **Project files** uses your saved Tripo exports in `input/body.glb`, `input/head.glb` and `input/wing.glb`. With all three present the build stays local and costs no credits.
+- **New images** takes three [matching PNGs](docs/workshop.md) of the body, open jaw and one spread wing. After you approve the charges and sign in, the tool sends missing parts to Tripo for generation and export. It reuses cached results for unchanged images and settings.
+
+Click **Build Dragon**. The tool mirrors the wing, fits the head and shoulders, blends the skin and builds the skeleton. Choose **Take Flight** or **Download rig**. The film shows a 98-second local build with three saved models. That time excludes preparing images, generating models and tuning the fit.
+
+The preset fits a long-bodied wyvern with two hind legs. Other proportions or orientations can require adjustments to `fit.json`. Bring your own models or images. Source assets and personal flights stay out of this repository.
 
 [Watch the step-by-step workshop · 3:00](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/showcase.mp4) · [Build guide](docs/workshop.md) · [Codex skill](skills/tripo2dragon/SKILL.md) · [Workshop transcript](docs/narration.txt)
 
@@ -24,13 +37,9 @@ Tripo generates the body, head and one wing. Tripo2Dragon mirrors the wing, join
 | Local work | Fit the neck and shoulders, correct the curved spine, inspect seams, mirror the wing and tune the wingbeat. |
 | Export | This build produced a skinned GLB with 204,164 triangles and 28 joints. The browser drives the animation. There are no baked animation clips. |
 
-Try a single wing first. Inspect the fingertips and the underside before spending credits on more parts. To fly, bring all three fitted meshes. You can reuse the same head and body when you try a different wing.
+## Optional controls for individual parts
 
-## Start here
-
-The included elder wyvern preset fits a long body, two hind legs and two wings. It requires aligned, textured Tripo exports. Different anatomy and orientations need adjustment. The movie documents a real build. The repo excludes raw models, input files and personal flights. Live generation uploads each chosen PNG to Tripo. The showcase displays the three input sheets, so review their contents before sharing a new cut.
-
-Use Node 22+, Python 3.11, Chrome with WebGL 2 and FFmpeg on PATH for video. Run these commands from the repository root in an activated Python virtual environment.
+For manual inspection or a custom fit, use the commands below with an activated Python virtual environment. Video rendering also requires FFmpeg on PATH.
 
 ```sh
 npm ci
@@ -86,7 +95,7 @@ npm run film -- out/takes/YOUR-FILE.t2d profile
 npm run film -- out/takes/YOUR-FILE.t2d wide
 ```
 
-Use the matching rig. Outputs are silent 1600 × 900 MP4s at 30 fps in `out/`. Each angle overwrites its previous render. Archive your favorites.
+The renderer reads `out/rig.glb`. For a Studio build, use the matching `out/builds/<id>/out/rig.glb` there after backing up any existing rig. Outputs are silent 1600 × 900 MP4s at 30 fps in `out/`. Each angle overwrites its previous render. Archive your favorites.
 
 ## Record the browser
 
@@ -94,15 +103,16 @@ After `npm start`, open the [local recorder](http://127.0.0.1:8186/web/record.ht
 
 ## Rebuild the launch film
 
-This edit uses a pilot recording, 15 spoken lines, a music break and a different camera timeline from the workshop. Follow the [film inputs](docs/workshop.md#film-inputs) and add a close-up of your early shoulder fit as `input/studies/68.png`. Record [these lines](docs/launch.txt) as WAV files in `out/launch/`, numbered 0 through 15. Skip 8 for the music break. In your shell set `FLIGHT` to a matching take that runs at least 107 seconds. The shot times in `web/launch.mjs` follow this particular flight. Change those times for a different performance.
+The launch film pairs a recorded flight with a cloned voice and a local build time-lapse. For your own edit, supply the [film inputs](docs/workshop.md#film-inputs), including the early shoulder close-up at `input/studies/68.png`. Use a matching rig and set `FLIGHT` to a take at least 107 seconds long. Record [the 15 lines](docs/launch.txt) in your own voice as `out/cut/lines/0.wav` through `14.wav`.
 
 ```sh
-npm run film -- --proof --launch
-npm run film -- --showcase --launch
-python scripts/launch.py
+node scripts/capture-build.mjs
+npm run film -- --proof --cut
+npm run film -- --showcase --cut
+python scripts/launch.py --cut
 ```
 
-Check the proof frames before the full render. The mix writes `out/launch/launch.mp4` and replaces `docs/launch.vtt`. Review the captions and keep the original recordings private.
+Capture runs a local build from the three saved GLBs and replaces the UI stills and timing log in `out/cut/`. Check the proof frames and adjust the camera times in `web/launch.mjs` for your flight before rendering. The mix writes `out/cut/film.mp4` and replaces `docs/launch.vtt`.
 
 ## Rebuild the workshop
 

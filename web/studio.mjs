@@ -5,7 +5,9 @@ import {scene,createCloudRenderer} from './index.mjs'
 import {flightDeck,controls} from './flight-deck.mjs'
 const $=s=>document.querySelector(s),sky=$('#sky'),fly=$('#fly'),panel=$('section')
 const params=new URLSearchParams(location.search),film=params.has('film'),preview=params.has('parts')
-const src=preview?'/out/parts.glb':'/out/rig.glb'
+const id=params.get('build')
+const base=/^[a-f0-9]{24}$/.test(id)?'/out/builds/'+id+'/out/':'/out/'
+const src=base+(preview?'parts.glb':'rig.glb')
 const notice=t=>{$('output').textContent=t}
 if((await fetch(src,{method:'HEAD'})).ok)await studio()
 else if(film||preview){
@@ -18,7 +20,7 @@ function landing(){
  <h1>From stills<br>to <i>flight.</i></h1>
  <p>Start with three Tripo exports. Build the rig, then return here to fly.<br>
  <code>npm run build</code></p>
- <nav><button id="watch">Watch the film &nbsp; ▷</button>
+ <nav><a href="/web/build.html">Build a dragon</a><button id="watch">Watch the film &nbsp; ▷</button>
  <a href="https://www.tripo3d.ai/" target="_blank" rel="noopener">Open Tripo ↗</a></nav>`
  const video=document.createElement('video')
  video.src='/docs/launch.mp4';video.poster='/docs/launch.jpg'
