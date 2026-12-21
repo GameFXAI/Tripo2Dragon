@@ -1,0 +1,7 @@
+out/
+input/
+node_modules/
+.env*
+__pycache__/
+*.t2d
+*.glb
