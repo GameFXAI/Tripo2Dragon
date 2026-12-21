@@ -1,12 +1,26 @@
 # Tripo2Dragon
 
-[![A weathered dragon banks across a sea of sunlit clouds. Watch the 72 second film.](docs/cover.jpg)](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/showcase.mp4)
+[![A weathered dragon banks across a sea of sunlit clouds. Watch the three-minute film.](docs/cover.jpg)](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/showcase.mp4)
 
-**[Watch the 72-second film](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/showcase.mp4)** · [Create in Tripo](https://www.tripo3d.ai/) · [Follow the workshop](docs/workshop.md) · [Codex skill](skills/tripo2dragon/SKILL.md)
+**[Watch the three-minute film](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/showcase.mp4)** · [Create in Tripo](https://www.tripo3d.ai/) · [Follow the workshop](docs/workshop.md) · [Codex skill](skills/tripo2dragon/SKILL.md)
 
 Give the jaw an entire image. Give one wing the same treatment. Let the body fill the third. In the film, that decision gave the teeth and wing fingers room to survive reconstruction.
 
 Tripo generates three textured meshes. Tripo2Dragon mirrors the wing, joins the sockets, blends the skin, builds a 28-bone flight rig and puts a rider on its back. Fly through volumetric clouds, save a dive, then shoot it again from the side.
+
+[Read the transcript](docs/narration.txt) · [Download timed captions](docs/showcase.vtt) · [Open Tripo Studio](https://studio.tripo3d.ai/workspace/generate)
+
+## What one build took
+
+| Stage | What we used |
+|---|---|
+| Reference | Six distinct views, then three isolated input sheets |
+| Original Tripo build | Three body candidates, one jaw and one right wing. We kept body 03. |
+| Studio demonstration | Three additional private HD generations, 80 credits each in this session. The 240 credits cover the demonstration only. Original retry costs, export costs and cleanup hours were not logged. Check your quote before submitting. |
+| Local work | Fit the neck and shoulders, correct the curved spine, inspect seams, mirror the wing and tune the wingbeat. |
+| Export | This build produced a skinned GLB with 204,164 triangles and 28 joints. The browser drives the animation. There are no baked animation clips. |
+
+Try a single wing first. Inspect the fingertips and the underside before spending credits on more parts. To fly, bring all three fitted meshes. You can reuse the same head and body when you try a different wing.
 
 ## Start here
 
@@ -22,10 +36,15 @@ python -m pip install -r requirements.txt
 Create an `input` folder. Put your three clean reference images there as `body.png`, `head.png` and `wing.png`. The [workshop](docs/workshop.md) includes example prompts and pose requirements.
 
 ```sh
-npm run generate -- body --dry-run
+npm run generate -- wing --dry-run
+npm run generate -- wing
+```
+
+Open `input/wing.glb` in a GLB viewer. Rotate it edge-on and look underneath. Keep it if the fingers reach the tips, the membrane has thickness at the root and the underside is textured. Then generate the remaining pieces.
+
+```sh
 npm run generate -- body
 npm run generate -- head
-npm run generate -- wing
 ```
 
 Each live command asks for confirmation, prints a local sign-in link in the terminal and uses your Tripo credits. You can also export the three GLBs from [Tripo](https://www.tripo3d.ai/) yourself and name them `input/body.glb`, `input/head.glb` and `input/wing.glb`.
@@ -63,11 +82,17 @@ npm run film -- out/takes/YOUR-FILE.t2d profile
 npm run film -- out/takes/YOUR-FILE.t2d wide
 ```
 
-Use the matching rig. Outputs are silent 1600 × 900 MP4s at 24 fps in `out/`. Each angle overwrites its previous render. Archive your favorites.
+Use the matching rig. Outputs are silent 1600 × 900 MP4s at 30 fps in `out/`. Each angle overwrites its previous render. Archive your favorites.
+
+## Record the browser
+
+After `npm start`, open the [local recorder](http://127.0.0.1:8186/web/record.html) in Chrome. Sign into Studio first. Choose a part, press **Record tab** and select only the Studio tab. Stop and review the clip before downloading the WebM. The recorder requests up to 1440p at 60 fps with a 24 Mbps VP9 target. Actual resolution and cadence depend on your machine and the tab. It captures no microphone or system audio. Keep account information and private assets off screen.
 
 ## Rebuild the showcase
 
-With the three input PNGs, fitted parts and finished rig present, run the following. The last step writes `docs/showcase.mp4` with a synthesized score. The film uses a scripted flight recorded through the same take system. Its two camera passes share the same six seconds of motion.
+The film combines Studio stills with 30 fps renders of the original fitted meshes. In the final minute a pilot flies a bank and a dive. The chase and profile cameras replay the same six seconds at two-thirds speed. Set the environment variable `FLIGHT` to a matching local .t2d file to use your own performance. Without one the renderer uses a demo take.
+
+Supply the three input PNGs, fitted parts and finished rig. For an editorial cut, follow the [shot list](docs/workshop.md#film-inputs) and adapt the titles for your project. The score script uses your own narration if present. It replaces the bundled film, so archive it first.
 
 ```sh
 npm run film -- --proof

@@ -1,6 +1,6 @@
 # Workshop · one body, one head, one wing
 
-## 00:06 · Make the reference sheets
+## 00:09 · Make the reference sheets
 
 Gather material you can use. Select a broadside with an unobstructed spine, a close profile of the open jaw, and a view perpendicular to the spread membrane. In our study, a distant flight silhouette set the proportions, a grounded view explained the chest folds, and the head study set the eye and tooth spacing. Use a single neutral background. Exclude riders, shadows cast on the ground, labels, perspective grids and scenery.
 
@@ -18,7 +18,7 @@ Start with these briefs and change the anatomy and palette together.
 | Head | Same hide and lighting. Open jaw in profile, upper and lower teeth separated, amber eye, folds beneath the throat, a full collar at the rear for attachment. |
 | Wing | One right wing, perpendicular view, thick root on the left, long leading arm, separated fingers and a taut weathered membrane. Leave room around every tip. |
 
-## 00:12 · Generate and select
+## 00:45 · Generate and select
 
 Use Tripo Image to Model for each sheet. The original runs used HD, detailed geometry and textures, PBR, then GLB export with 4096 textures. The face limits were 550,000 for the body, 400,000 for the head and 190,000 for the wing. These are ceilings. They do not predict the final mesh count or price.
 
@@ -26,7 +26,7 @@ The CLI requests the same model preset. Set the environment variable `TRIPO_MODE
 
 Review each result from both sides. Archive a candidate before replacing its GLB. We compared three bodies. The third had the broadest usable chest but its spine curved sideways. The optional `--bent` build flag applies that particular measured curve. For a different curved body, change the spline landmarks in `scripts/refine.py` first. Use the same flag for preview and final builds.
 
-## 00:30 · Fit the sockets
+## 01:30 · Fit the sockets
 
 The preset expects one textured triangle mesh per part with UVs, base color and normal PNGs at matching resolutions. The unpacker supports ordinary GLB and EXT_meshopt_compression. Convert other compression and texture formats before building.
 
@@ -43,7 +43,7 @@ The build first writes an exploded-capable assembly in `out/parts.glb`. Drag in 
 
 Offsets are in normalized body coordinates, applied before mirroring. Keep `fit.json` at the project root. Repeat preview after changes. If the collar cuts through the mouth, adjust the cut plane and jaw hinge in `scripts/assemble.py`. That script also adds membrane wear. Remove the perforation list for intact wings.
 
-## 00:36 · Make the seam disappear
+## 01:39 · Make the seam disappear
 
 A joined mesh can still read as three objects. Check these layers in order.
 
@@ -51,14 +51,29 @@ A joined mesh can still read as three objects. Check these layers in order.
 2. **Surface.** `material.mjs` blends color near the seam and fades incompatible tangent normals. `rig.mjs` shapes the upper shoulder and averages normals across material boundaries using triangle area. `web/skin.mjs` samples the same scale pattern on both sides in bind space.
 3. **Motion.** Check the raised, loaded and tucked positions. Keep the leading edge attached to the ribs. Watch for light leaks, crossing tips and a bright vertical line beside the saddle. A small folding crease can remain at the trailing edge.
 
-## 00:42 · Give the animal weight
+## 01:57 · Give the animal weight
 
 The preset spans 150 metres and measures 90 metres nose to tail. Adjust the export scale in `scripts/size.mjs` for another design. The saddle and joint landmarks assume these proportions. Move them together if the body shape changes.
 
 The shoulder initiates the stroke. The elbow, wrist and fingers inherit progressively delayed motion. The chest heaves with the power stroke and the tail follows the bank. We discarded a faster direct pose transfer because it made the torso look detached. The public controller uses its own procedural curve. Tune the beat in `web/creature.mjs` and compare against a fixed rear camera.
 
-## 00:48 · Direct the flight
+## 02:06 · Direct the flight
 
 Run a level glide, hold W, bank fully both ways, hold Shift, release and pull up. Press Esc. Choose Replay, then Export. Use the profile render to check the neck silhouette and the wide render to inspect the tips. Keep the corresponding rig alongside the take. The format checks bone order and frame width, not the identity of the mesh.
 
 The showcase embeds the three PNG sheets. Check them before sharing a film. The viewer stores local takes until deleted or browser storage is cleared. At 60 Hz allow roughly 3.3 MB per minute. A crash may lose the last two seconds. The folder writer accepts files up to 256 MiB. Keep an export of important takes. New footage from personal flights never enters the showcase automatically.
+
+## Film inputs
+
+The Vhagar case study uses supplied screen references from *House of the Dragon*, an illustrated head profile, a WIP concept marked 09A and an underside silhouette. The illustration and concept differ from the screen design. Treat them as studies of anatomy. The film includes a synthetic narration track. Supply your own cleared images and voice for a new production.
+
+The editor reads numbered stills from the ignored `input/studies/` directory. Put the jaw, resting neck, front flight, underside, illustrated profile and concept in `0.png` through `5.png`. Use `6.jpg` through `8.jpg` for the candidate side views and `9.jpg` for an early and revised shoulder comparison. The body, head and wing Studio panels use `10.jpg` through `12.jpg`. The corresponding generation previews use `51.jpg`, `59.jpg` and `67.jpg`. A missing panel falls back to a sheet. Replace case-specific wording, prices and timings in `web/director.mjs` before sharing your work.
+
+For narration, record one WAV per line of [the script](narration.txt), numbered from `out/voice/0.wav` to `out/voice/19.wav`. Each shot lasts nine seconds. Keep each recording under eight seconds for a natural read. The score script creates phrase-level captions with approximate internal timing. Check them against the final mix. With no WAV files it produces a music-only version.
+
+| Film time | What to check |
+|---|---|
+| 00:54–01:21 | Each Studio input and generation preview beside its original textured export |
+| 01:30–01:57 | Wing symmetry, collar overlap and the crease behind the shoulders |
+| 01:57–02:06 | Wireframe, joint placement and delayed wrist motion |
+| 02:15–02:33 | Pilot and profile views of the same dive and recovery |

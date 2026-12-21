@@ -9,7 +9,7 @@ Find the Tripo2Dragon project root by locating package.json with name tripo2drag
 
 - Existing take and matching out/rig.glb → skip generation and assembly. Run `npm run film -- path/to/take.t2d profile` or select recorded or wide. Preserve any previous render of that name first.
 - Three existing GLBs → inspect mesh orientation, textures, armature and topology before the preview. Keep the originals unchanged.
-- Images only → prepare the three isolated profiles described in the workshop. Use the user's supplied material. Preserve the unsplit references outside input/. Confirm the chosen files and generation scope before transferring data or spending credits unless already authorized. Run `npm run generate -- body --dry-run` to see the settings. With authorization use `npm run generate -- body --submit`, then head and wing. Pause for browser sign-in if required. Never log signed links or grants. Check out/ for resumable job state before retrying. Do not start a new paid variant merely because polling failed.
+- Images only → prepare the three isolated profiles described in the workshop. Use the user's supplied material. Preserve the unsplit references outside input/. Confirm the chosen files and generation scope before transferring data or spending credits unless already authorized. Run `npm run generate -- wing --dry-run` to see the settings. With authorization use `npm run generate -- wing --submit`, inspect the result, then generate the body and head. Pause for browser sign-in if required. Never log signed links or grants. Check out/ for resumable job state before retrying. Do not start a new paid variant merely because polling failed.
 - New design → agree on the anatomy before adapting the landmark curves. The default assumes two legs, one mirrored wing pair and a long tail.
 
 ## Verify the build
@@ -20,3 +20,7 @@ Find the Tripo2Dragon project root by locating package.json with name tripo2drag
 4. Esc saves the local take. Replay the same take from profile and wide cameras. Compare the same instant across changes. Check output duration and a decoded frame with FFmpeg. For the workshop film, review --proof images before --showcase and scripts/score.py.
 5. Report the build paths, tests actually run and residual artifacts. Keep personal takes, source models, account data and unreleased references local unless separately authorized for distribution.
 
+
+## Capture a workshop
+
+Use /web/record.html in Chrome to capture a single tab after sign-in. Review the saved WebM for account data, frame drops and unrelated assets. For a studio still, crop to the relevant panel and label its role. Keep the generation preview distinct from the original fitted GLB. Consult docs/workshop.md for the shot list. Use FLIGHT only for a take the user selected. Verify the 30 fps turntables, matching pose times in the two dive angles, captions and the final sound mix. Report the actual credits for this run separately from estimates.

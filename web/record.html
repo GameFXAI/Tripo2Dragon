@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Tripo2Dragon • Capture</title>
+<style>body{background:#101819;color:#fff4df;max-width:900px;margin:9vh auto;font:18px/1.6 system-ui}h1{font:56px Georgia}a,small{color:#f5b96b}button,select{padding:14px 20px;font:inherit;border:0;border-radius:6px;margin-right:10px}button:enabled{background:#f5b96b;cursor:pointer}video{display:block;width:100%;max-height:46vh;margin:24px 0;background:black}textarea{width:90%}</style>
+<small>TRIPO2DRAGON &nbsp; / &nbsp; PRODUCTION</small><h1>Record a workshop take</h1>
+<p>Sign in first. Choose only the <a href="https://studio.tripo3d.ai/workspace/generate" target="_blank" rel="noopener">Tripo Studio</a> or <a href="/" target="_blank">flight studio</a> tab. Hide account details and private assets. No microphone or system sound.</p>
+<select id="part"><option>body</option><option>head</option><option>wing</option><option>rig</option><option>flight</option></select>
+<button id="start">Record tab</button><button id="stop" disabled>Stop</button>
+<output></output><video controls playsinline></video><a id="save" hidden>Download reviewed take</a>
+<details><summary>Import a cropped frame</summary><p>Paste a base64 JPEG or PNG from a browser capture. Saves to local out/captures.</p><textarea aria-label="JPEG or PNG frame"></textarea></details>
+<script type="module" src="/web/record.mjs"></script>

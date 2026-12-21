@@ -1,3 +1,4 @@
+import {saveFrame} from './save-frame.mjs'
 import {saveTake} from './save-take.mjs'
 import {createServer} from 'node:http'
 import {createReadStream,existsSync} from 'node:fs'
@@ -7,6 +8,7 @@ export function serve(port=8186){
  const server=createServer((req,res)=>{
   const host='127.0.0.1:'+server.address().port
   if(req.headers.host!==host){res.writeHead(403);res.end();return}
+  if(req.url==='/frame')return saveFrame(req,res,host)
   if(req.url==='/takes')return saveTake(req,res,'out/takes',server.address().port)
   if(!req.url.startsWith('/')||req.url.startsWith('//')){res.writeHead(400);res.end();return}
   const url=new URL(req.url,'http://localhost')

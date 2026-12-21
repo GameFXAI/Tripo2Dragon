@@ -78,7 +78,7 @@ async function studio(){
   world.fog.color.set([0xffe6ce,0xdbe4f3,0xe29d93,0x596a92][light])
   eye.copy(position).add(camera.position)
   const h=2.58+1.68*Math.tanh(eye.y*.004/1.68)
-  world.fog.density=studio?0:.0029+.005*(1-T.MathUtils.smoothstep(h,1.3,2.4))
+  world.fog.density=studio?0:film&&!params.has("replay")?.0021:.0029+.005*(1-T.MathUtils.smoothstep(h,1.3,2.4))
   angles.setFromQuaternion(camera.quaternion,'YXZ')
   if(!studio)clouds.draw(s,{position:[eye.x*.004,h,-8-eye.z*.004],yaw:-angles.y,pitch:angles.x,roll:angles.z,fov:camera.fov,pulse:[0,0,.045+.06*power]},4+time,{quality:0,accumulate:false})
   renderer.render(world,camera);$('#glass').style.opacity=vignette
@@ -154,4 +154,3 @@ async function studio(){
  onblur=()=>{if(running)document.exitPointerLock()}
  requestAnimationFrame(loop)
 }
-
