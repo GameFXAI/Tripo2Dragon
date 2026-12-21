@@ -6,9 +6,9 @@
 
 **Turn three reference images into a rigged dragon you can fly in your browser.**
 
-[Tripo](https://studio.tripo3d.ai/workspace/generate) generates the body, head and one wing. Tripo2Dragon assembles the dragon and animates it in flight. See the [six views we used to prepare the three inputs](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4#t=26), the shoulder fix at 0:55 and the same dive from two cameras at 1:12 and 1:22. [Skip to the uninterrupted flight at 1:30](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4#t=90).
+[Tripo](https://studio.tripo3d.ai/workspace/generate) generates the body, head and one wing. Tripo2Dragon assembles the dragon and animates it in flight. See the [six source views and five ChatGPT images](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4#t=26), the shoulder fix at 0:55 and the same dive from two cameras at 1:12 and 1:22. [Skip to the uninterrupted flight at 1:30](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4#t=90).
 
-We prepared the three input images and tuned the fit before running the automatic build. The tutorial uses a cloned voice and a longer neck pose for the opening flyby. The uninterrupted flight uses the original poses and camera.
+The first four seconds compare a shot from *House of the Dragon* with the browser model. We used ChatGPT to generate three body options, a head and a wing. We chose body 03 and tuned the fit before running the automatic build. The tutorial uses a cloned voice.
 
 ## Build your dragon
 
@@ -33,7 +33,7 @@ The preset fits a long-bodied wyvern with two hind legs. Other proportions or or
 
 | Stage | What we used |
 |---|---|
-| Reference | Six distinct views, then three isolated input sheets |
+| Reference | Six source views, five images generated with ChatGPT and three selected inputs |
 | Original Tripo build | Three body candidates, one jaw and one right wing. We kept body 03. |
 | Studio demonstration | Three additional private HD generations, 80 credits each in this session. The 240 credits cover the demonstration only. Original retry costs, export costs and cleanup hours were not logged. Check your quote before submitting. |
 | Local work | Fit the neck and shoulders, correct the curved spine, inspect seams, mirror the wing and tune the wingbeat. |
@@ -77,6 +77,8 @@ npm run build
 
 If you stopped the preview server, run `npm start` again. Open [Flight Studio](http://127.0.0.1:8186/) with the server running. The output is `out/rig.glb`. The animation runs in the browser.
 
+The browser preset scales the pelvis, hind legs and tail during playback. These adjustments leave the saved motion and exported GLB unchanged.
+
 ## Fly and film
 
 | Input | Action |
@@ -115,6 +117,8 @@ python scripts/launch.py --cut
 ```
 
 Capture runs a local build from the three saved GLBs and replaces the UI stills and timing log in `out/cut/`. Check the proof frames and adjust the camera times in `web/launch.mjs` for your flight before rendering. Use FFmpeg with libass for the on-screen captions. The mix writes `out/cut/film.mp4` and replaces `docs/launch.vtt`.
+
+Supply the two alternate body designs as `input/studies/body-01.png` and `input/studies/body-02.png`. For the split screen, set `REFERENCE_CLIP` to a local clip you can share and `REFERENCE_START` to the start time in seconds (default 0.62). For different material, update the credit in `scripts/captions.py`. Without a clip, the flyby fills the screen.
 
 The first 90 seconds use a separate camera edit. The opening flyby raises the head and extends three neck joints for that shot. The rest of the film plays your entire take from the original camera at normal speed. The final command also replaces `out/recorded.mp4`.
 

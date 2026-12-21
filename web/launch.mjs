@@ -252,16 +252,17 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
   }
   if(n===0){
    // A low fly-by keeps the neck in profile before the overflight.
-   deck.seek(87.73+s*.57)
+   deck.seek(87.18+s*1.04-.5*ease((s-2)/2))
    // Reach into the climb. Keep the muzzle and shoulders at their natural size.
    for(const joint of rig.bones){
     if(/^V_Neck[123]$/.test(joint.name))joint.position.z*=1.22
-    if(joint.name==='V_Neck0')joint.rotateX(-.21)
+    if(joint.name==='V_Neck0')joint.rotateX(-.08+.16*ease((s-.55)/.76)-.27*ease((s-1.32)/.72))
+    if(joint.name==='V_Jaw')joint.rotateX(.4*ease((s-1.36)/.5))
     if(joint.name==='V_Neck2')joint.rotateX(.055)
    }
    const local=(x,y,z)=>new T.Vector3(x,y,z).applyQuaternion(dragon.quaternion).add(dragon.position).toArray()
-   const along=-66+28*s
-   shot(local(0,-10,-22+43*ease((s-.4)/3.4)),local(-26-5*s-46*ease((s-1.6)/2.5),-35-5*s,along),50)
+   const along=-127+39*s
+   shot(local(6,-8+38*(1-ease(s/.37))+6*ease((s-1.52)/.75),-23+48*ease((s-1.9)/2.5)),local(-19,-29,along),47)
    frame()
   }else if(n===1){
    take(47.8,4,s/4,null)
@@ -309,18 +310,27 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
    p.restore()
    chip('PLAYER FLIGHT')
   }else if(n===5){
-   if(s<2.35){
+   if(s<1.38){
     for(let i=0;i<6;i++)crop(studies[i],i%3*536,Math.floor(i/3)*453,530,447,1+.055*u,.49,i===3?.28:.5)
     chip('01   /   SIX REFERENCE VIEWS')
-   }else if(s<4.5){
+   }else{
     plate(t)
-    chip('THREE PREPARED IMAGES FOR TRIPO')
-    for(let i=0;i<3;i++){
-     const x=54+504*i,drop=34*(1-ease((s-2.35-i*.11)*2.8))
-     panel(refs[i],x,226+drop,482,365)
-     text(['BODY','HEAD','WING'][i],x+241,661+drop,30,pale,'Consolas',2,'center')
+    chip('CHATGPT   /   FIVE GENERATED IMAGES',88,32)
+    const panelIn=(img,x,y,w,h,delay)=>{
+     const f=ease((s-1.38-delay)*3)
+     p.save();p.globalAlpha=f;panel(img,x,y+18*(1-f),w,h);p.restore()
     }
-   }else workshop(0,u)
+    for(let i=0;i<3;i++){
+     const y=110+219*i,selected=i===2&&s>3.36
+     if(selected){p.strokeStyle=accent;p.lineWidth=5;p.strokeRect(184,y-5,628,216)}
+     panelIn([studies[77],studies[78],refs[0]][i],189,y,618,206,.13*i)
+     text('0'+(i+1),136,y+114,32,selected?accent:pale,'Consolas',2,'center')
+    }
+    panelIn(refs[1],880,110,600,350,.43)
+    panelIn(refs[2],880,502,600,252,.58)
+    text('HEAD',1180,491,24,pale,'Consolas',3,'center')
+    text('WING',1180,785,24,pale,'Consolas',3,'center')
+   }
   }else if(n===6){
    if(s<1.9)model(1,.37+.17*s,1.34)
    else if(s<3.27){plate(t);panel(refs[1],0,55,1600,790);chip('HEAD   /   SOURCE')}

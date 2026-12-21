@@ -27,7 +27,8 @@ try{
    await page.addInitScript(s=>window.buildSeconds=s,seconds)
   }
   if(cut)for(let i=0;i<8;i++)files.push("out/cut/ui"+i+".jpg")
-  if(launch)for(const i of [0,1,2,3,4,5,6,7,8,10,11,12,51,59,67,68,...(cut?[69,70,71,72,73,74,75,76]:[])]){
+  if(cut)files.push("input/studies/body-01.png","input/studies/body-02.png")
+  if(launch)for(const i of [0,1,2,3,4,5,6,7,8,10,11,12,51,59,67,68,...(cut?[69,70,71,72,73,74,75,76,77,78]:[])]){
    if(!existsSync(files[i]))throw Error('Missing '+files[i])
   }
   await page.addInitScript(list=>window.studies=list,files.map((f,i)=>(i>=69||i<=12||[51,59,67,68].includes(i))&&existsSync(f)?'/'+f:null))

@@ -23,7 +23,7 @@ def voice():
   # Anchor the lines to the reveal, three build steps, dive and replay.
   times=[0,7.15,12.05,19.86,26,32,40,48,55,62,69,75,82.33,90]
   schedule=[(i,a,b-a) for i,(a,b) in enumerate(zip(times,times[1:]))]
-  boundaries=[[6,12],[8],[4,9],[6],[7,12],[5,11],[5,10,15],[5,12],[3,11],
+  boundaries=[[6,12],[8],[4,9],[6],[5,10],[5,11],[5,10,15],[5,12],[3,11],
               [4,12],[7],[6],[8,15]]
   if len(lines)!=len(schedule):raise ValueError('Expected 13 narration lines')
  for j,(i,start,d) in enumerate(schedule):
@@ -155,14 +155,14 @@ gain=((.36-.245*duck) if cut else (.47-.26*duck))*np.clip((len(stem)-np.arange(l
 out=music/32768*gain[:,None]+stem[:,None]
 write(folder/'master.wav',sr,(np.clip(out,-.95,.95)*32767).astype('<i2'))
 if cut and '--mix' not in sys.argv:
- from captions import social
- social(captions,folder/'film.ass')
+ from comparison import intro
+ intro(folder/'silent.mp4',folder/'intro.mp4')
  sp.run(['node','scripts/film.mjs',os.environ['FLIGHT'],'recorded'],check=True)
  sp.run([sys.executable,'scripts/flight-sound.py'],check=True)
- sp.run(['ffmpeg','-v','error','-y','-i',str(folder/'silent.mp4'),'-i','out/recorded.mp4',
-         '-i','out/cinema/sound.wav','-filter_complex',
-         '[0:v]trim=end_frame=2700,setpts=PTS-STARTPTS,ass=out/cut/film.ass[a];[a][1:v]concat=n=2:v=1:a=0[v]',
-         '-map','[v]','-map','2:a','-r','30','-c:v','libx264','-preset','fast','-crf','17',
-         '-c:a','aac','-b:a','256k','-movflags','+faststart',str(folder/'film.mp4')],check=True)
+ join=folder/'join.ffconcat'
+ join.write_text("file 'intro.mp4'\nfile '../recorded.mp4'\n",encoding='ascii')
+ sp.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(join),
+         '-i','out/cinema/sound.wav','-c:v','copy','-c:a','aac','-b:a','256k',
+         '-movflags','+faststart',str(folder/'film.mp4')],check=True)
 elif '--mix' not in sys.argv:
  sp.run(['ffmpeg','-v','error','-y','-i',str(folder/'silent.mp4'),'-i',str(folder/'master.wav'),'-i',captions,'-c:v','copy','-c:a','aac','-b:a','192k','-c:s','mov_text','-metadata:s:s:0','language=eng','-disposition:s:0','0','-movflags','+faststart',str(folder/('film.mp4' if cut else 'launch.mp4'))],check=True)

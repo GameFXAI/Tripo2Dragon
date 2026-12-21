@@ -2,7 +2,7 @@ In this video, I'll show you how to turn three reference images into a fully rig
 I built a tool called Tripo2Dragon to automate the entire build.
 Tripo generates the body, the head, and one wing. The tool takes care of the rest.
 Here's Vhagar, running in real time. Every turn you see here is player controlled.
-Step one is getting the proportions right. I used six different views of the same dragon.
+Step one. I used ChatGPT to generate three body designs, a head, and one wing.
 Now look at the teeth. Generating the head separately gives Tripo the entire image to work with.
 Step two is the wings. Tripo generates a single wing, and the tool mirrors it and fits both sides to the body.
 Here's where it gets tricky. From the back, you can see exactly where the wing ends and the body starts.

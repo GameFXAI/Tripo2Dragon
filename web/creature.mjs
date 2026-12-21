@@ -22,6 +22,11 @@ export function createDragon(scene){
  const sides=['L','R'].map(name=>({wing:chain('Wing'+name,5),leg:bone('Leg'+name)}))
  const stroke=new Float64Array(5)
  const chest=bone('Root'),hips=bone('Hips')
+ // Fill out the pelvis below the saddle. The first tail joint limits
+ // longitudinal scaling so the long chain retains its taper and flex.
+ hips.scale.set(1.26,1.30,1.34)
+ tail[0].scale.set(1.08,1.05,1.15/1.34)
+ for(const {leg} of sides)leg.scale.set(1.07,1.12,1.04)
  const pilot=makeRider(chest,scene.scale,scene.getObjectByName("Body03"))
  let beat=0,effort=0
 
