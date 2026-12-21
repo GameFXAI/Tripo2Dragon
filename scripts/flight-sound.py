@@ -96,11 +96,19 @@ for start,notes in [(4,[57,62,64,65]),(36,[65,64,62,57]),(62,[53,57,60,62]),
 rate,voice=read('out/cut/master.wav')
 assert rate==sr
 intro=voice[:90*sr].astype(float)/32768
-for start,stop,gain in [(0,4,.075),(4,8,.029),(20,26,.026),(69,80,.032),(82.4,90,.036)]:
+# Bring the recorded wing and wind cues forward with the close shots.
+# Keep the same sound landmarks in both views of the slowed dive.
+for start,stop,at,span,gain in [(4,9.92,146.35,5.92,.74),(20,26,98.4,6,.68),
+ (46.7,50.4,28.55,3.7,.74),(65.65,69,3.2,3.35,.8),(69,72.4,40.95,3.4,.7),
+ (72.4,80,44.35,6,.81),(80,81.4,50.35,1.4,.82),(82.4,90,44.35,6,.66)]:
  a,b=round(start*sr),round(stop*sr)
- u=np.linspace(0,1,b-a)
+ if at+span>length:at=(length-span)*((at%13)/13)
+ pos=np.arange(b-a)*span/(stop-start)+round(at*sr)
+ fade=clip(np.minimum(np.arange(b-a),np.arange(b-a)[::-1])/(sr*.11))
  for ch in range(2):
-  intro[a:b,ch]+=gain*band(rng.standard_normal(b-a),66,615)*np.sin(np.pi*u)**1.6
+  intro[a:b,ch]+=gain*fade*np.interp(pos,np.arange(n),mix[:n,ch])
+for ch in range(2):
+ intro[:4*sr,ch]+=.075*band(rng.standard_normal(4*sr),66,615)*np.sin(np.linspace(0,np.pi,4*sr))**1.6
 early=sample('Growl_Low',49,1600)
 if early is not None:
  y=early[:3*sr]

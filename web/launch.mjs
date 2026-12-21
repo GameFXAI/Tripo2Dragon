@@ -265,11 +265,11 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
    shot(local(6,-8+38*(1-ease(s/.37))+6*ease((s-1.52)/.75),-23+48*ease((s-1.9)/2.5)),local(-19,-29,along),47)
    frame()
   }else if(n===1){
-   take(47.8,4,s/4,null)
+   take(146.35,5.92,s/5.92,null)
    chip('PLAYER FLIGHT')
   }else if(n===2){
    if(s<1.92){
-    take(51,1.9,s/1.92,.58-.13*s,.24,126)
+    take(146.35,5.92,(4+s)/5.92,null)
     wash(0,450,0,900,'#08101400','#081014bb')
     title('TRIPO2DRAGON',s,777,133,accent)
    }else if(s<4.2){
@@ -294,8 +294,7 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
    }
   }else if(n===4){
    const f=s/6
-   if(s<2)take(98.4,6,f,null)
-   else take(98.4,6,f,-.27-.32*f,.42,146,3,46)
+   take(98.4,6,f,null)
    const bank=new T.Euler().setFromQuaternion(dragon.quaternion,'YXZ').z
    p.save();p.translate(196,731)
    p.fillStyle='#061315bf';p.beginPath();p.roundRect(-123,-111,246,214,24);p.fill()
@@ -310,22 +309,31 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
    p.restore()
    chip('PLAYER FLIGHT')
   }else if(n===5){
-   if(s<1.38){
+   if(s<1.12){
     for(let i=0;i<6;i++)crop(studies[i],i%3*536,Math.floor(i/3)*453,530,447,1+.055*u,.49,i===3?.28:.5)
     chip('01   /   SIX REFERENCE VIEWS')
+   }else if(s<3.12){
+    // Lead with the first generated design, then reveal the full set.
+    const f=ease((s-1.12)/1.52)
+    p.fillStyle='#d5d4d2';p.fillRect(0,0,width,height)
+    const image=studies[77],w=1590+1600*(1-f),h=w*image.height/image.width
+    p.drawImage(image,5+16*(1-f),434-h*.5,w,h)
+    chip('CHATGPT   /   BODY 01',72,52)
+    wash(0,666,0,900,'#10131800','#101318bc')
    }else{
     plate(t)
     chip('CHATGPT   /   FIVE GENERATED IMAGES',88,32)
     const panelIn=(img,x,y,w,h,delay)=>{
-     const f=ease((s-1.38-delay)*3)
+     const f=ease((s-3.12-delay*.4)*6)
      p.save();p.globalAlpha=f;panel(img,x,y+18*(1-f),w,h);p.restore()
     }
     for(let i=0;i<3;i++){
-     const y=110+219*i,selected=i===2&&s>3.36
+     const y=110+219*i,selected=i===0
      if(selected){p.strokeStyle=accent;p.lineWidth=5;p.strokeRect(184,y-5,628,216)}
      panelIn([studies[77],studies[78],refs[0]][i],189,y,618,206,.13*i)
      text('0'+(i+1),136,y+114,32,selected?accent:pale,'Consolas',2,'center')
     }
+    if(s>3.65)text('RIGGED',136,705,19,pale,'Consolas',2,'center')
     panelIn(refs[1],880,110,600,350,.43)
     panelIn(refs[2],880,502,600,252,.58)
     text('HEAD',1180,491,24,pale,'Consolas',3,'center')
@@ -340,9 +348,9 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
    if(s<1.93)workshop(2,u)
    else if(s<3.75)model(2,(s-1.93)/1.82)
    else if(s<6.7){assemble((s-3.75)/2.95,true);chip('AUTO MIRROR')}
-   else take(17,1.3,(s-6.7)/1.3,.03,1.22,149)
+   else take(28.55,3.7,(s-6.7)/3.7,null)
   }else if(n===8){
-   if(s<2.4)take(52,2.4,s/2.4,.31+.19*s,.46,137)
+   if(s<2.4)take(28.55,3.7,(s+1.3)/3.7,null)
    else{
     crop(studies[68],0,0,1600,900,1.15+.52*ease((s-2.4)/2.8),.381,.54)
     chip('FIRST BUILD')
@@ -357,16 +365,18 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
     rule(w,0,w,900,accent,5);chip(w<800?'BEFORE':'AFTER')
    }else {shoulder(1+(s-4.28)*.78);chip('AFTER')}
   }else if(n===10){
-   deck.seek(5.96+s*.28);dragon.quaternion.identity();orbitRig(u);frame()
-   if(s<4.7)bones(s)
-   chip(s<4.7?'28 BONES    /    SLOW MOTION':'SLOW MOTION')
+   if(s<3.65){
+    deck.seek(5.96+s*.28);dragon.quaternion.identity()
+    shot([0,-4,2],[16-7*s,85-10*s,91-11*s],43);frame()
+    bones(s);chip('28 BONES    /    SLOW MOTION')
+   }else take(3.2,3.35,(s-3.65)/3.35,null)
   }else if(n===11){
-   if(s<3.4)take(41.55,2.8,s/3.4,-.78+.14*s,.14,152)
+   if(s<3.4)take(40.95,3.4,s/3.4,null)
    else{take(44.35,6,(s-3.4)/7.6,null);chip('PILOT   /   +'+((s-3.4)*6/7.6).toFixed(2)+' s')}
   }else if(n===12){
-   if(s<1.4)take(50.35,1.4,s/1.4,.26,.38,134)
+   if(s<1.4)take(50.35,1.4,s/1.4,null)
    else if(s<2.4){take(50.35,-6,s-1.4,null);chip('REWIND')}
-   else{take(44.35,6,(s-2.4)/7.6,1.11+.027*s,.21,162,1,44);chip('PROFILE   /   +'+((s-2.4)*6/7.6).toFixed(2)+' s')}
+   else{take(44.35,6,(s-2.4)/7.6,1.21+.023*s,.14,102+13*ease((s-2.4)/7.6),7,44);chip('PROFILE   /   +'+((s-2.4)*6/7.6).toFixed(2)+' s')}
   }
   return image()
  }

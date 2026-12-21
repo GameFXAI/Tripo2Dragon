@@ -12,7 +12,7 @@ To pull stills from your own video, step through a turn looking for a frame with
 ffmpeg -ss 12.4 -i source.mp4 -frames:v 1 still.png
 ```
 
-At 0:26 in the launch film, the first grid shows six source views. The next shows all five images created with ChatGPT. The first two body studies helped us compare the length of the neck and the depth of the chest. We sent the third body, the separate head and one wing to Tripo for the final model.
+At 0:26 in the launch film, the first grid shows six source views. The camera pulls back from the first body design before showing all five images created with ChatGPT. The first two body studies helped us compare the length of the neck and the depth of the chest. We sent the third body, the separate head and one wing to Tripo for the final model.
 
 Start with these briefs and change the anatomy and palette together.
 

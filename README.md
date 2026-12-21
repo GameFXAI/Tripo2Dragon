@@ -8,7 +8,7 @@
 
 [Tripo](https://studio.tripo3d.ai/workspace/generate) generates the body, head and one wing. Tripo2Dragon assembles the dragon and animates it in flight. See the [six source views and five ChatGPT images](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4#t=26), the shoulder fix at 0:55 and the same dive from two cameras at 1:12 and 1:22. [Skip to the uninterrupted flight at 1:30](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4#t=90).
 
-The first four seconds compare a shot from *House of the Dragon* with the browser model. We used ChatGPT to generate three body options, a head and a wing. We chose body 03 and tuned the fit before running the automatic build. The tutorial uses a cloned voice.
+The first four seconds compare a shot from *House of the Dragon* with the browser model. We used ChatGPT to generate three body options, a head and a wing. The close-up at 0:27 shows the first body design. We used body 03 for the flight rig and tuned the fit before running the automatic build. The tutorial uses a cloned voice.
 
 ## Build your dragon
 
