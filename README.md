@@ -2,11 +2,13 @@
 
 [![From three Tripo meshes to a dragon you can fly](docs/launch.jpg)](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4)
 
-**[Watch the flight · 2:02](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4)** · [Transcript](docs/launch.txt) · [Captions](docs/launch.vtt) · [Try Tripo Studio](https://studio.tripo3d.ai/workspace/generate)
+**[Watch the flight · 4:09](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4)** · [Transcript](docs/launch.txt) · [Captions](docs/launch.vtt) · [Try Tripo Studio](https://studio.tripo3d.ai/workspace/generate)
 
 **Turn three reference images into a rigged dragon you can fly in your browser.**
 
-[Tripo](https://studio.tripo3d.ai/workspace/generate) generates the body, head and one wing. Tripo2Dragon assembles the dragon and animates it in flight. See the [six views we used to prepare the three inputs](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4#t=26), the shoulder fix at 0:55 and the same dive from two cameras at 1:12 and 1:22.
+[Tripo](https://studio.tripo3d.ai/workspace/generate) generates the body, head and one wing. Tripo2Dragon assembles the dragon and animates it in flight. See the [six views we used to prepare the three inputs](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4#t=26), the shoulder fix at 0:55 and the same dive from two cameras at 1:12 and 1:22. [Skip to the uninterrupted flight at 1:30](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4#t=90).
+
+We prepared the three input images and tuned the fit before running the automatic build. The tutorial uses a cloned voice and a longer neck pose for the opening flyby. The uninterrupted flight uses the original poses and camera.
 
 ## Build your dragon
 
@@ -103,7 +105,7 @@ After `npm start`, open the [local recorder](http://127.0.0.1:8186/web/record.ht
 
 ## Rebuild the launch film
 
-The launch film pairs a recorded flight with a cloned voice and a local build time-lapse. For your own edit, supply the [film inputs](docs/workshop.md#film-inputs), including the early shoulder close-up at `input/studies/68.png`. Use a matching rig and set `FLIGHT` to a take at least 107 seconds long. Record [the 16 lines](docs/launch.txt) in your own voice as `out/cut/lines/0.wav` through `15.wav`.
+The launch film pairs a recorded flight with a cloned voice and a local build time-lapse. For your own edit, supply the [film inputs](docs/workshop.md#film-inputs), including the early shoulder close-up at `input/studies/68.png`. Use a matching rig and set `FLIGHT` to a take between 107 and 180 seconds long. Record [the 13 lines](docs/launch.txt) in your own voice as `out/cut/lines/0.wav` through `12.wav`.
 
 ```sh
 node scripts/capture-build.mjs
@@ -113,6 +115,10 @@ python scripts/launch.py --cut
 ```
 
 Capture runs a local build from the three saved GLBs and replaces the UI stills and timing log in `out/cut/`. Check the proof frames and adjust the camera times in `web/launch.mjs` for your flight before rendering. Use FFmpeg with libass for the on-screen captions. The mix writes `out/cut/film.mp4` and replaces `docs/launch.vtt`.
+
+The first 90 seconds use a separate camera edit. The opening flyby raises the head and extends three neck joints for that shot. The rest of the film plays your entire take from the original camera at normal speed. The final command also replaces `out/recorded.mp4`.
+
+The sound mix follows speed, pitch, bank and wing motion. The published film includes private sound effects. To use your own, set `FLIGHT_AUDIO` to a folder containing 44.1 kHz WAV files named `Turbulence.wav`, `Turbulence_Low.wav`, `Rumble.wav`, `Growl.wav` and `Growl_Low.wav`. Missing wind layers use filtered noise. Missing calls stay silent.
 
 ## Rebuild the workshop
 

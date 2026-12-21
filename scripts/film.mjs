@@ -4,7 +4,7 @@ import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {existsSync,readFileSync,mkdirSync,writeFileSync} from 'node:fs'
 const cut=process.argv.includes('--cut'),launch=cut||process.argv.includes('--launch')
-const edit=cut?[4,4,6,6,6,6,8,8,7,7,7,11,10,10,12,10]:[5,6,7,7,8,7,7,7,2,8,9,10,9,8,14,8]
+const edit=cut?[4,4,6,6,6,6,8,8,7,7,7,11,10]:[5,6,7,7,8,7,7,7,2,8,9,10,9,8,14,8]
 const cuts=edit.map((_,i)=>edit.slice(0,i).reduce((a,b)=>a+b,0))
 const [take,view='recorded']=process.argv.slice(2).filter(a=>a!=='--launch'&&a!=='--cut'),test=take==='--proof',showcase=launch||test||take==='--showcase'
 if(!take||!['profile','wide','recorded'].includes(view))throw Error('Use npm run film -- path.t2d [recorded|profile|wide] or --showcase')

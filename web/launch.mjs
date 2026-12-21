@@ -251,9 +251,18 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
    p.restore()
   }
   if(n===0){
-   if(s<1.38)take(45.12,1.52,s/1.38,1.27+.16*s,.19,141)
-   else if(s<2.58)take(47.8,1.65,(s-1.38)/1.2,null)
-   else take(18,1.6,(s-2.58)/1.42,2.52-.26*(s-2.58),-.18,124,-7)
+   // A low fly-by keeps the neck in profile before the overflight.
+   deck.seek(87.73+s*.57)
+   // Reach into the climb. Keep the muzzle and shoulders at their natural size.
+   for(const joint of rig.bones){
+    if(/^V_Neck[123]$/.test(joint.name))joint.position.z*=1.22
+    if(joint.name==='V_Neck0')joint.rotateX(-.21)
+    if(joint.name==='V_Neck2')joint.rotateX(.055)
+   }
+   const local=(x,y,z)=>new T.Vector3(x,y,z).applyQuaternion(dragon.quaternion).add(dragon.position).toArray()
+   const along=-66+28*s
+   shot(local(0,-10,-22+43*ease((s-.4)/3.4)),local(-26-5*s-46*ease((s-1.6)/2.5),-35-5*s,along),50)
+   frame()
   }else if(n===1){
    take(47.8,4,s/4,null)
    chip('PLAYER FLIGHT')
@@ -348,27 +357,7 @@ export function launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,
    if(s<1.4)take(50.35,1.4,s/1.4,.26,.38,134)
    else if(s<2.4){take(50.35,-6,s-1.4,null);chip('REWIND')}
    else{take(44.35,6,(s-2.4)/7.6,1.11+.027*s,.21,162,1,44);chip('PROFILE   /   +'+((s-2.4)*6/7.6).toFixed(2)+' s')}
-  }else if(n===13){
-   const f=s/10
-   if(s<2.5)take(98.4,6,f,null)
-   else if(s<5.2)take(98.4,6,f,-.36,.74,148)
-   else if(s<7.38)take(98.4,6,f,2.78,-.16,132)
-   else take(98.4,6,f,-1.06,.22,144)
-   chip((s<2.5?'PILOT':s<5.2?'OVERHEAD':s<7.38?'FRONT':'CHASE')+'    /    60 Hz')
-  }else if(n===14){
-   if(s<3.8)take(17.2,3.8,s/3.8,2.48-.21*s,-.2,128,-6)
-   else if(s<8.1)take(37.8,4,(s-3.8)/4.3,-1.15+.08*(s-3.8),.18,169,4)
-   else take(41.8,3.55,(s-8.1)/3.9,.45-.1*(s-8.1),.29,153+7*(s-8.1),4)
-  }else{
-   if(s<2.7){ui(7)}
-   else{
-    take(16.85,5.63,(s-2.7)/7.3,.73-.09*(s-2.7),.26,144+4*(s-2.7))
-    wash(0,427,0,900,'#10131800','#0a0e14f5')
-    title(s<5.2?'TRIPO2DRAGON':'WHICH DRAGON NEXT?',s-2.7,695,96,accent)
-    text('github.com/GameFXAI/Tripo2Dragon',800,809,54,pale,'Arial Black',0,'center')
-   }
   }
-  if(t>121.48){p.fillStyle='rgba(0,0,0,'+ease((t-121.48)/.52)+')';p.fillRect(0,0,width,height)}
   return image()
  }
 

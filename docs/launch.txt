@@ -11,6 +11,3 @@ Step three is rigging. It builds a skeleton with 28 bones and animates the wings
 So how does it handle a dive? Here's the view from behind the dragon.
 Hold Shift to tuck the wings, then pull up.
 Now watch that same dive from the side. You can see the wings open up as she pulls out.
-The built-in recorder saves the flight sixty times a second. That means I can change the camera angle without having to fly that turn again.
-And this is the final result. Three models from Tripo, assembled, rigged, and flying in the browser.
-Tripo2Dragon is available on GitHub. Grab the tool, bring your own designs, and build your first dragon.
