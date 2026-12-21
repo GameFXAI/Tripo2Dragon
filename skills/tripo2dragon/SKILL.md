@@ -17,7 +17,7 @@ Find the Tripo2Dragon project root by locating package.json with name tripo2drag
 1. Install npm and Python dependencies per README.md. Check for existing outputs before rebuilding. `npm run build -- --preview` writes out/parts.glb. Use `npm start` and inspect /?parts from above and in profile. Fit the collar and both shoulders with fit.json. Reserve --bent for the measured third-study silhouette.
 2. Run `npm run build` with the same preset. Inspect socket vertex counts and verify finite joint transforms. Never treat a completed GLB write as proof of a natural join.
 3. Exercise glide, full bank both ways, W, Shift dive and pull-up. Watch shoulder continuity, tip lag, folded membranes, camera framing and the head silhouette. Keep flight controls unchanged when fixing surface problems.
-4. Esc saves the local take. Replay the same take from profile and wide cameras. Compare the same instant across changes. Check output duration and a decoded frame with FFmpeg. For the workshop film, review --proof images before --showcase and scripts/score.py.
+4. Esc saves the local take. Replay the same take from profile and wide cameras. Compare the same instant across changes. Check output duration and a decoded frame with FFmpeg. For the workshop film, review --proof images before --showcase and scripts/score.py. For the launch cut, set FLIGHT and add --launch to both film commands, then mix with scripts/launch.py. Check the first five seconds, the seam reveal and both dive views.
 5. Report the build paths, tests actually run and residual artifacts. Keep personal takes, source models, account data and unreleased references local unless separately authorized for distribution.
 
 

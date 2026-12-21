@@ -13,7 +13,7 @@ export function serve(port=8186){
   if(!req.url.startsWith('/')||req.url.startsWith('//')){res.writeHead(400);res.end();return}
   const url=new URL(req.url,'http://localhost')
   const path=url.pathname.slice(1)||'web/index.html'
-  const allowed=/^(web\/[\w-]+\.(?:mjs|html|css|glsl|dat)|out\/(?:rig|parts)\.glb|input\/(?:head|wing|body)\.png|docs\/(?:cover.jpg|showcase.mp4)|node_modules\/three\/(?:build|examples\/jsm)\/[\w./-]+\.js)$/
+  const allowed=/^(web\/[\w-]+\.(?:mjs|html|css|glsl|dat)|out\/(?:rig|parts)\.glb|input\/(?:head|wing|body)\.png|docs\/(?:cover.jpg|showcase.mp4|launch.jpg|launch.mp4)|node_modules\/three\/(?:build|examples\/jsm)\/[\w./-]+\.js)$/
   if(!allowed.test(path)||path.includes('..')||!existsSync(path)){res.writeHead(404);res.end();return}
   const type={'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.js':'text/javascript','.glb':'model/gltf-binary','.png':'image/png','.mp4':'video/mp4','.jpg':'image/jpeg'}
   res.writeHead(200,{'Content-Type':type[extname(path)]||'application/octet-stream','Cache-Control':'no-store'})

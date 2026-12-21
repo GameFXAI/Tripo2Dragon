@@ -21,7 +21,7 @@ function landing(){
  <nav><button id="watch">Watch the film &nbsp; ▷</button>
  <a href="https://www.tripo3d.ai/" target="_blank" rel="noopener">Open Tripo ↗</a></nav>`
  const video=document.createElement('video')
- video.src='/docs/showcase.mp4';video.poster='/docs/cover.jpg'
+ video.src='/docs/launch.mp4';video.poster='/docs/launch.jpg'
  video.playsInline=true;video.loop=true;video.muted=true
  video.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover'
  document.body.prepend(video)

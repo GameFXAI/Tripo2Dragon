@@ -1,0 +1,16 @@
+I made a tool that lets you build your own dragon and actually fly it. So I made Vhagar!
+It's called Tripo to Dragon. And from this angle, she looks incredible. Now look at her shoulder.
+Yeah. You can literally see where I stuck the wing on. And that's the exact spot you stare at while you're flying.
+So here's the challenge. Can I make three separate models move like one animal, even when I dive straight down?
+First, I needed a body. I took these six references, pulled out the shapes I wanted, and gave Tripo this image.
+Three attempts. This one's got the chest I wanted. But zoom in. Where did all the teeth go?
+So I gave the head its own image. Look at what came back! You can see the individual teeth under the lip.
+Then I generated one wing. Just one. My tool flips it, so both sides match, right down to the holes.
+[Music]
+Okay, back to that shoulder. I pushed the roots into the ribs, blended the scales, and gave her twenty eight bones.
+Watch this in slow motion. The shoulder goes first. The wrist follows. And the tips are still coming down when the shoulder starts going up.
+Now for the fun part. I'm going straight down. Let's see if she holds together when I pull up.
+Wait. Did you catch that? Let me move the camera outside the turn. That's the exact same dive.
+I built a recorder into the game. It saves the whole flight, sixty times a second. I can put the camera anywhere.
+And this is my favorite shot. See that tiny red speck on her back? That's me.
+I put the tool on GitHub. Start with one wing in Tripo. And tell me, which dragon should I fly next?

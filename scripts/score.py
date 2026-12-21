@@ -1,46 +1,9 @@
-"""Original 80 BPM score for the three-minute workshop. No samples required."""
+"""Original 80 BPM workshop score."""
+from instruments import sr,add,pad,hit,bell,noise,gust,mix
 import numpy as np
-from scipy.signal import butter,sosfilt
 from scipy.io.wavfile import write
 from pathlib import Path
 import subprocess
-sr=44100
-rng=np.random.default_rng(42)
-mix=np.zeros((sr*180,2))
-tau=2*np.pi
-def add(start,x,pan=0):
- i=round(start*sr)
- if i>=len(mix):return
- n=min(len(mix)-i,len(x))
- mix[i:i+n]+=x[:n,None]*np.sqrt([.5-.46*pan,.5+.46*pan])
-def noise(t,lo,hi):
- x=sosfilt(butter(2,[lo,hi],btype='bandpass',fs=sr,output='sos'),rng.normal(size=len(t)))
- return x/np.std(x)
-def pad(start,key,length,gain,pan,bright=0):
- t=np.arange(int(length*sr))/sr
- env=(1-np.exp(-t*2.9))*np.clip((length-t)/1.9,0,1)**1.5
- f=440*2**((key-69)/12)
- for drift in [-.002,.002]:
-  phase=tau*f*(1+drift)*t+.12*np.sin(tau*t*(4.4+drift*80))
-  tone=np.sin(phase)+(.26+.08*bright)*np.sin(2*phase+.3)+.14*np.sin(3*phase)+.055*np.sin(5*phase)
-  add(start,gain*env*tone*(.84+.16*np.sin(t*2.2+key)),np.clip(pan+drift*160,-1,1))
-def bell(start,key,gain,pan):
- t=np.arange(4*sr)/sr
- phase=t*tau*440*2**((key-69)/12)
- env=(1-np.exp(-t*150))*np.exp(-t*1.35)*np.clip(4-t,0,1)
- x=env*(np.sin(phase)+.37*np.sin(phase*2.005)+.13*np.sin(phase*3.012)+.055*np.sin(phase*5.2))
- for n in range(4):add(start+n*.5625,x*gain*.28**n,pan*(-1)**n)
-def hit(start,v):
- t=np.arange(2*sr)/sr
- x=np.sin(tau*(42*t+2.7*(1-np.exp(-30*t))))*np.exp(-3.7*t)
- x+=noise(t,49,169)*.39*np.exp(-4.6*t)+noise(t,400,2600)*.07*np.exp(-29*t)
- add(start,v*x*(1-np.exp(-430*t)))
-def gust(center,width,gain):
- t=np.arange(int(width*sr))/sr
- env=np.sin(np.pi*t/width)**3
- for pan in [-.8,.8]:
-  x=.62*noise(t,55,245)+.28*noise(t,360,950)+.055*noise(t,1600,6000)
-  add(max(0,center-width/2),x*env*gain,pan)
 chords=[(26,45,50,53,64),(22,41,50,53,57),(29,41,48,57,60),(24,43,48,52,62),
  (26,45,50,53,60),(22,41,50,53,65),(19,43,50,58,62),(24,43,48,52,55),
  (26,45,50,53,64),(22,41,50,53,57),(29,41,48,57,60),(26,45,50,53,64)]

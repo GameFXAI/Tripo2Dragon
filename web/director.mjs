@@ -86,6 +86,10 @@ export async function director({step,draw,orbit,camera,world,asset,rig,dragon,de
  }
  deck.stop();await deck.load()
  const wire=new T.MeshBasicMaterial({wireframe:true,color:0x9dc6bf,transparent:true,opacity:.32})
+ if(window.edit){
+  const {launch}=await import('./launch.mjs')
+  return launch({p,plate,frame,deck,shot,asset,dragon,parts,objects,refs,studies,wire,world,rig,camera,fly,image,light,panel,wash,rule,dot,text,ease,clamp})
+ }
  let custom=false
  function fly(start,length,u,az,el,r,z,fov){
   const duration=deck.duration()

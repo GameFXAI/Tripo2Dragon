@@ -1,14 +1,18 @@
 # Tripo2Dragon
 
-[![A weathered dragon banks across a sea of sunlit clouds. Watch the three-minute film.](docs/cover.jpg)](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/showcase.mp4)
+[![From three Tripo meshes to a dragon you can fly](docs/launch.jpg)](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4)
 
-**[Watch the three-minute film](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/showcase.mp4)** · [Create in Tripo](https://www.tripo3d.ai/) · [Follow the workshop](docs/workshop.md) · [Codex skill](skills/tripo2dragon/SKILL.md)
+**[Watch the flight · 2:02](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/launch.mp4)** · [Transcript](docs/launch.txt) · [Captions](docs/launch.vtt) · [Try Tripo Studio](https://studio.tripo3d.ai/workspace/generate)
 
-Give the jaw an entire image. Give one wing the same treatment. Let the body fill the third. In the film, that decision gave the teeth and wing fingers room to survive reconstruction.
+Build a dragon from three Tripo models and fly it through the clouds. We tried it with Vhagar. The first time she opened her wings, you could see exactly where we had stuck them on.
 
-Tripo generates three textured meshes. Tripo2Dragon mirrors the wing, joins the sockets, blends the skin, builds a 28-bone flight rig and puts a rider on its back. Fly through volumetric clouds, save a dive, then shoot it again from the side.
+See the fix at **0:56**. At **1:13**, we put it through a dive and replay the pull-up from outside the turn.
 
-[Read the transcript](docs/narration.txt) · [Download timed captions](docs/showcase.vtt) · [Open Tripo Studio](https://studio.tripo3d.ai/workspace/generate)
+## Make your own
+
+Tripo generates the body, head and one wing. Tripo2Dragon mirrors the wing, joins the sockets, blends the skin and builds a flight rig. Take the controls, save a flight and shoot it again from another angle.
+
+[Watch the step-by-step workshop · 3:00](https://raw.githubusercontent.com/GameFXAI/Tripo2Dragon/main/docs/showcase.mp4) · [Build guide](docs/workshop.md) · [Codex skill](skills/tripo2dragon/SKILL.md) · [Workshop transcript](docs/narration.txt)
 
 ## What one build took
 
@@ -88,7 +92,19 @@ Use the matching rig. Outputs are silent 1600 × 900 MP4s at 30 fps in `out/`. E
 
 After `npm start`, open the [local recorder](http://127.0.0.1:8186/web/record.html) in Chrome. Sign into Studio first. Choose a part, press **Record tab** and select only the Studio tab. Stop and review the clip before downloading the WebM. The recorder requests up to 1440p at 60 fps with a 24 Mbps VP9 target. Actual resolution and cadence depend on your machine and the tab. It captures no microphone or system audio. Keep account information and private assets off screen.
 
-## Rebuild the showcase
+## Rebuild the launch film
+
+This edit uses a pilot recording, 15 spoken lines, a music break and a different camera timeline from the workshop. Follow the [film inputs](docs/workshop.md#film-inputs) and add a close-up of your early shoulder fit as `input/studies/68.png`. Record [these lines](docs/launch.txt) as WAV files in `out/launch/`, numbered 0 through 15. Skip 8 for the music break. In your shell set `FLIGHT` to a matching take that runs at least 107 seconds. The shot times in `web/launch.mjs` follow this particular flight. Change those times for a different performance.
+
+```sh
+npm run film -- --proof --launch
+npm run film -- --showcase --launch
+python scripts/launch.py
+```
+
+Check the proof frames before the full render. The mix writes `out/launch/launch.mp4` and replaces `docs/launch.vtt`. Review the captions and keep the original recordings private.
+
+## Rebuild the workshop
 
 The film combines Studio stills with 30 fps renders of the original fitted meshes. In the final minute a pilot flies a bank and a dive. The chase and profile cameras replay the same six seconds at two-thirds speed. Set the environment variable `FLIGHT` to a matching local .t2d file to use your own performance. Without one the renderer uses a demo take.
 
